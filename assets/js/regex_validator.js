@@ -14,7 +14,7 @@ const REGEX_RULES = {
 
     // 2. Số điện thoại di động Việt Nam (10 số, đầu 03, 05, 07, 08, 09)
     phone: {
-        pattern: /^(0[3|5|7|8|9])[0-9]{8}$/,
+        pattern: /^(0[35789])[0-9]{8}$/,
         message: 'Số điện thoại không hợp lệ (Phải gồm 10 chữ số, bắt đầu bằng 03, 05, 07, 08 hoặc 09).'
     },
 

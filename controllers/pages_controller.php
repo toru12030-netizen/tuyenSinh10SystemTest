@@ -12,6 +12,7 @@ class PagesController extends BaseController {
     }
 
     public function error() {
+        http_response_code(404);
         $this->render('error', ['title' => 'Lỗi 404 - Không tìm thấy trang']);
     }
 }

@@ -1,0 +1,1235 @@
+{
+  "BaiThi": [
+    {
+      "MaBaiThi": "BT-ANH-101",
+      "MaBi": "BI-ANH-01",
+      "MaPhach": "PH-A-6601",
+      "SoBaoDanh": "100101",
+      "DiemVong1": "9.50",
+      "DiemVong2": "9.50",
+      "DiemVong3": null,
+      "DiemSo": "9.50",
+      "TrangThaiNhapDiem": "KhopDiem",
+      "ThoiGianCapPhach": "2026-12-06 12:49:02",
+      "ThoiGianNhapDiem": "2026-12-06 12:49:02",
+      "ThoiGianCapNhat": "2026-12-06 12:49:02"
+    },
+    {
+      "MaBaiThi": "BT-ANH-102",
+      "MaBi": "BI-ANH-01",
+      "MaPhach": "PH-A-6602",
+      "SoBaoDanh": "100102",
+      "DiemVong1": "9.75",
+      "DiemVong2": "9.75",
+      "DiemVong3": null,
+      "DiemSo": "9.75",
+      "TrangThaiNhapDiem": "KhopDiem",
+      "ThoiGianCapPhach": "2026-12-06 12:49:02",
+      "ThoiGianNhapDiem": "2026-12-06 12:49:02",
+      "ThoiGianCapNhat": "2026-12-06 12:49:02"
+    },
+    {
+      "MaBaiThi": "BT-ANH-103",
+      "MaBi": "BI-ANH-01",
+      "MaPhach": "PH-A-6603",
+      "SoBaoDanh": "100103",
+      "DiemVong1": "8.00",
+      "DiemVong2": "8.00",
+      "DiemVong3": null,
+      "DiemSo": "8.00",
+      "TrangThaiNhapDiem": "KhopDiem",
+      "ThoiGianCapPhach": "2026-12-06 12:49:02",
+      "ThoiGianNhapDiem": "2026-12-06 12:49:02",
+      "ThoiGianCapNhat": "2026-12-06 12:49:02"
+    },
+    {
+      "MaBaiThi": "BT-ANH-104",
+      "MaBi": "BI-ANH-01",
+      "MaPhach": "PH-A-6604",
+      "SoBaoDanh": "100104",
+      "DiemVong1": "9.00",
+      "DiemVong2": "9.00",
+      "DiemVong3": null,
+      "DiemSo": "9.00",
+      "TrangThaiNhapDiem": "KhopDiem",
+      "ThoiGianCapPhach": "2026-12-06 12:49:02",
+      "ThoiGianNhapDiem": "2026-12-06 12:49:02",
+      "ThoiGianCapNhat": "2026-12-06 12:49:02"
+    },
+    {
+      "MaBaiThi": "BT-ANH-105",
+      "MaBi": "BI-ANH-01",
+      "MaPhach": "PH-A-6605",
+      "SoBaoDanh": "100105",
+      "DiemVong1": "7.00",
+      "DiemVong2": "7.00",
+      "DiemVong3": null,
+      "DiemSo": "7.00",
+      "TrangThaiNhapDiem": "KhopDiem",
+      "ThoiGianCapPhach": "2026-12-06 12:49:02",
+      "ThoiGianNhapDiem": "2026-12-06 12:49:02",
+      "ThoiGianCapNhat": "2026-12-06 12:49:02"
+    },
+    {
+      "MaBaiThi": "BT-ANH-106",
+      "MaBi": "BI-ANH-01",
+      "MaPhach": "PH-A-6606",
+      "SoBaoDanh": "100106",
+      "DiemVong1": "8.50",
+      "DiemVong2": "8.50",
+      "DiemVong3": null,
+      "DiemSo": "8.50",
+      "TrangThaiNhapDiem": "KhopDiem",
+      "ThoiGianCapPhach": "2026-12-06 12:49:02",
+      "ThoiGianNhapDiem": "2026-12-06 12:49:02",
+      "ThoiGianCapNhat": "2026-12-06 12:49:02"
+    },
+    {
+      "MaBaiThi": "BT-TOAN-101",
+      "MaBi": "BI-TOAN-01",
+      "MaPhach": "PH-T-8801",
+      "SoBaoDanh": "100101",
+      "DiemVong1": "9.00",
+      "DiemVong2": "9.00",
+      "DiemVong3": null,
+      "DiemSo": "9.00",
+      "TrangThaiNhapDiem": "KhopDiem",
+      "ThoiGianCapPhach": "2026-12-06 12:49:02",
+      "ThoiGianNhapDiem": "2026-12-06 12:49:02",
+      "ThoiGianCapNhat": "2026-12-06 12:49:02"
+    },
+    {
+      "MaBaiThi": "BT-TOAN-102",
+      "MaBi": "BI-TOAN-01",
+      "MaPhach": "PH-T-8802",
+      "SoBaoDanh": "100102",
+      "DiemVong1": "9.50",
+      "DiemVong2": "9.50",
+      "DiemVong3": null,
+      "DiemSo": "9.50",
+      "TrangThaiNhapDiem": "KhopDiem",
+      "ThoiGianCapPhach": "2026-12-06 12:49:02",
+      "ThoiGianNhapDiem": "2026-12-06 12:49:02",
+      "ThoiGianCapNhat": "2026-12-06 12:49:02"
+    },
+    {
+      "MaBaiThi": "BT-TOAN-103",
+      "MaBi": "BI-TOAN-01",
+      "MaPhach": "PH-T-8803",
+      "SoBaoDanh": "100103",
+      "DiemVong1": "7.50",
+      "DiemVong2": "7.50",
+      "DiemVong3": null,
+      "DiemSo": "7.50",
+      "TrangThaiNhapDiem": "KhopDiem",
+      "ThoiGianCapPhach": "2026-12-06 12:49:02",
+      "ThoiGianNhapDiem": "2026-12-06 12:49:02",
+      "ThoiGianCapNhat": "2026-12-06 12:49:02"
+    },
+    {
+      "MaBaiThi": "BT-TOAN-104",
+      "MaBi": "BI-TOAN-01",
+      "MaPhach": "PH-T-8804",
+      "SoBaoDanh": "100104",
+      "DiemVong1": "8.50",
+      "DiemVong2": "8.50",
+      "DiemVong3": null,
+      "DiemSo": "8.50",
+      "TrangThaiNhapDiem": "KhopDiem",
+      "ThoiGianCapPhach": "2026-12-06 12:49:02",
+      "ThoiGianNhapDiem": "2026-12-06 12:49:02",
+      "ThoiGianCapNhat": "2026-12-06 12:49:02"
+    },
+    {
+      "MaBaiThi": "BT-TOAN-105",
+      "MaBi": "BI-TOAN-01",
+      "MaPhach": "PH-T-8805",
+      "SoBaoDanh": "100105",
+      "DiemVong1": "6.50",
+      "DiemVong2": "6.50",
+      "DiemVong3": null,
+      "DiemSo": "6.50",
+      "TrangThaiNhapDiem": "KhopDiem",
+      "ThoiGianCapPhach": "2026-12-06 12:49:02",
+      "ThoiGianNhapDiem": "2026-12-06 12:49:02",
+      "ThoiGianCapNhat": "2026-12-06 12:49:02"
+    },
+    {
+      "MaBaiThi": "BT-TOAN-106",
+      "MaBi": "BI-TOAN-01",
+      "MaPhach": "PH-T-8806",
+      "SoBaoDanh": "100106",
+      "DiemVong1": "8.00",
+      "DiemVong2": "8.00",
+      "DiemVong3": null,
+      "DiemSo": "8.00",
+      "TrangThaiNhapDiem": "KhopDiem",
+      "ThoiGianCapPhach": "2026-12-06 12:49:02",
+      "ThoiGianNhapDiem": "2026-12-06 12:49:02",
+      "ThoiGianCapNhat": "2026-12-06 12:49:02"
+    },
+    {
+      "MaBaiThi": "BT-VAN-101",
+      "MaBi": "BI-VAN-01",
+      "MaPhach": "PH-V-7701",
+      "SoBaoDanh": "100101",
+      "DiemVong1": "8.50",
+      "DiemVong2": "8.50",
+      "DiemVong3": null,
+      "DiemSo": "8.50",
+      "TrangThaiNhapDiem": "KhopDiem",
+      "ThoiGianCapPhach": "2026-12-06 12:49:02",
+      "ThoiGianNhapDiem": "2026-12-06 12:49:02",
+      "ThoiGianCapNhat": "2026-12-06 12:49:02"
+    },
+    {
+      "MaBaiThi": "BT-VAN-102",
+      "MaBi": "BI-VAN-01",
+      "MaPhach": "PH-V-7702",
+      "SoBaoDanh": "100102",
+      "DiemVong1": "9.00",
+      "DiemVong2": "9.00",
+      "DiemVong3": null,
+      "DiemSo": "9.00",
+      "TrangThaiNhapDiem": "KhopDiem",
+      "ThoiGianCapPhach": "2026-12-06 12:49:02",
+      "ThoiGianNhapDiem": "2026-12-06 12:49:02",
+      "ThoiGianCapNhat": "2026-12-06 12:49:02"
+    },
+    {
+      "MaBaiThi": "BT-VAN-103",
+      "MaBi": "BI-VAN-01",
+      "MaPhach": "PH-V-7703",
+      "SoBaoDanh": "100103",
+      "DiemVong1": "7.00",
+      "DiemVong2": "7.00",
+      "DiemVong3": null,
+      "DiemSo": "7.00",
+      "TrangThaiNhapDiem": "KhopDiem",
+      "ThoiGianCapPhach": "2026-12-06 12:49:02",
+      "ThoiGianNhapDiem": "2026-12-06 12:49:02",
+      "ThoiGianCapNhat": "2026-12-06 12:49:02"
+    },
+    {
+      "MaBaiThi": "BT-VAN-104",
+      "MaBi": "BI-VAN-01",
+      "MaPhach": "PH-V-7704",
+      "SoBaoDanh": "100104",
+      "DiemVong1": "8.00",
+      "DiemVong2": "8.00",
+      "DiemVong3": null,
+      "DiemSo": "8.00",
+      "TrangThaiNhapDiem": "KhopDiem",
+      "ThoiGianCapPhach": "2026-12-06 12:49:02",
+      "ThoiGianNhapDiem": "2026-12-06 12:49:02",
+      "ThoiGianCapNhat": "2026-12-06 12:49:02"
+    },
+    {
+      "MaBaiThi": "BT-VAN-105",
+      "MaBi": "BI-VAN-01",
+      "MaPhach": "PH-V-7705",
+      "SoBaoDanh": "100105",
+      "DiemVong1": "7.50",
+      "DiemVong2": "7.50",
+      "DiemVong3": null,
+      "DiemSo": "7.50",
+      "TrangThaiNhapDiem": "KhopDiem",
+      "ThoiGianCapPhach": "2026-12-06 12:49:02",
+      "ThoiGianNhapDiem": "2026-12-06 12:49:02",
+      "ThoiGianCapNhat": "2026-12-06 12:49:02"
+    },
+    {
+      "MaBaiThi": "BT-VAN-106",
+      "MaBi": "BI-VAN-01",
+      "MaPhach": "PH-V-7706",
+      "SoBaoDanh": "100106",
+      "DiemVong1": "7.50",
+      "DiemVong2": "7.50",
+      "DiemVong3": null,
+      "DiemSo": "7.50",
+      "TrangThaiNhapDiem": "KhopDiem",
+      "ThoiGianCapPhach": "2026-12-06 12:49:02",
+      "ThoiGianNhapDiem": "2026-12-06 12:49:02",
+      "ThoiGianCapNhat": "2026-12-06 12:49:02"
+    }
+  ],
+  "BiBaiThi": [
+    {
+      "MaBi": "BI-ANH-01",
+      "MaThung": "THUNG-01",
+      "MaMonThi": "ANH",
+      "TrangThaiNiemPhong": "HoanTat",
+      "SoLuongBaiThiThucTe": 6,
+      "TrangThaiPhach": "DaDanhPhach",
+      "TienDoNhapDiem": "100.00"
+    },
+    {
+      "MaBi": "BI-TOAN-01",
+      "MaThung": "THUNG-01",
+      "MaMonThi": "TOAN",
+      "TrangThaiNiemPhong": "HoanTat",
+      "SoLuongBaiThiThucTe": 6,
+      "TrangThaiPhach": "DaDanhPhach",
+      "TienDoNhapDiem": "100.00"
+    },
+    {
+      "MaBi": "BI-VAN-01",
+      "MaThung": "THUNG-01",
+      "MaMonThi": "VAN",
+      "TrangThaiNiemPhong": "HoanTat",
+      "SoLuongBaiThiThucTe": 6,
+      "TrangThaiPhach": "DaDanhPhach",
+      "TienDoNhapDiem": "100.00"
+    }
+  ],
+  "CanBo": [
+    {
+      "MaCanBo": "CB-01",
+      "HoTen": "Nguyễn Văn Hùng",
+      "Sdt": "0912345678",
+      "Email": "hung.nv@sgddt.hcm.edu.vn",
+      "MonGiangDay": "Toán",
+      "ChucVuCongTac": "Chuyên viên Khảo thí",
+      "TrangThai": "SanSang",
+      "MaTaiKhoan": "TK-SOGDDT",
+      "MaDonVi": "SO-TPHCM"
+    },
+    {
+      "MaCanBo": "CB-02",
+      "HoTen": "Trần Thị Mai",
+      "Sdt": "0913456789",
+      "Email": "mai.tt@thcs.vtt.edu.vn",
+      "MonGiangDay": "Ngữ Văn",
+      "ChucVuCongTac": "Giáo viên Chủ nhiệm",
+      "TrangThai": "SanSang",
+      "MaTaiKhoan": "TK-THCS01",
+      "MaDonVi": "THCS-01"
+    },
+    {
+      "MaCanBo": "CB-03",
+      "HoTen": "Lê Hoàng Long",
+      "Sdt": "0914567890",
+      "Email": "long.lh@thpt.lhp.edu.vn",
+      "MonGiangDay": "Toán",
+      "ChucVuCongTac": "Tổ trưởng chuyên môn",
+      "TrangThai": "SanSang",
+      "MaTaiKhoan": "TK-CHAMTHI",
+      "MaDonVi": "THPT-01"
+    },
+    {
+      "MaCanBo": "CB-04",
+      "HoTen": "Phạm Minh Trí",
+      "Sdt": "0915678901",
+      "Email": "tri.pm@thpt.ntmk.edu.vn",
+      "MonGiangDay": "Tiếng Anh",
+      "ChucVuCongTac": "Giáo viên",
+      "TrangThai": "SanSang",
+      "MaTaiKhoan": "TK-COITHI",
+      "MaDonVi": "THPT-02"
+    },
+    {
+      "MaCanBo": "CB-05",
+      "HoTen": "Võ Thị Thanh",
+      "Sdt": "0916789012",
+      "Email": "thanh.vt@sgddt.hcm.edu.vn",
+      "MonGiangDay": "Ngữ Văn",
+      "ChucVuCongTac": "Chuyên viên",
+      "TrangThai": "SanSang",
+      "MaTaiKhoan": "TK-PHUCKHAO",
+      "MaDonVi": "SO-TPHCM"
+    }
+  ],
+  "ChiTieuTuyenSinh": [
+    {
+      "MaChiTieu": "CT-01",
+      "MaTruong": "THPT-01",
+      "NamHoc": 2026,
+      "TongChiTieu": 750,
+      "LoaiDien": "Thuong",
+      "SoLuong": 700,
+      "TrangThai": "HieuLuc"
+    },
+    {
+      "MaChiTieu": "CT-02",
+      "MaTruong": "THPT-01",
+      "NamHoc": 2026,
+      "TongChiTieu": 750,
+      "LoaiDien": "TuyenThang",
+      "SoLuong": 50,
+      "TrangThai": "HieuLuc"
+    },
+    {
+      "MaChiTieu": "CT-03",
+      "MaTruong": "THPT-02",
+      "NamHoc": 2026,
+      "TongChiTieu": 680,
+      "LoaiDien": "Thuong",
+      "SoLuong": 650,
+      "TrangThai": "HieuLuc"
+    },
+    {
+      "MaChiTieu": "CT-04",
+      "MaTruong": "THPT-02",
+      "NamHoc": 2026,
+      "TongChiTieu": 680,
+      "LoaiDien": "TuyenThang",
+      "SoLuong": 30,
+      "TrangThai": "HieuLuc"
+    },
+    {
+      "MaChiTieu": "CT-05",
+      "MaTruong": "THPT-03",
+      "NamHoc": 2026,
+      "TongChiTieu": 700,
+      "LoaiDien": "Thuong",
+      "SoLuong": 680,
+      "TrangThai": "HieuLuc"
+    },
+    {
+      "MaChiTieu": "CT-06",
+      "MaTruong": "THPT-03",
+      "NamHoc": 2026,
+      "TongChiTieu": 700,
+      "LoaiDien": "TuyenThang",
+      "SoLuong": 20,
+      "TrangThai": "HieuLuc"
+    }
+  ],
+  "DiemChuan": [
+    {
+      "MaDiemChuan": "DC-01-1",
+      "MaTruong": "THPT-01",
+      "LoaiDien": "Thuong",
+      "ThuTuNguyenVong": 1,
+      "MucDiem": "26.50",
+      "TrangThai": "ChinhThuc"
+    },
+    {
+      "MaDiemChuan": "DC-01-2",
+      "MaTruong": "THPT-01",
+      "LoaiDien": "Thuong",
+      "ThuTuNguyenVong": 2,
+      "MucDiem": "27.50",
+      "TrangThai": "ChinhThuc"
+    },
+    {
+      "MaDiemChuan": "DC-01-3",
+      "MaTruong": "THPT-01",
+      "LoaiDien": "Thuong",
+      "ThuTuNguyenVong": 3,
+      "MucDiem": "28.50",
+      "TrangThai": "ChinhThuc"
+    },
+    {
+      "MaDiemChuan": "DC-02-1",
+      "MaTruong": "THPT-02",
+      "LoaiDien": "Thuong",
+      "ThuTuNguyenVong": 1,
+      "MucDiem": "24.00",
+      "TrangThai": "ChinhThuc"
+    },
+    {
+      "MaDiemChuan": "DC-02-2",
+      "MaTruong": "THPT-02",
+      "LoaiDien": "Thuong",
+      "ThuTuNguyenVong": 2,
+      "MucDiem": "25.00",
+      "TrangThai": "ChinhThuc"
+    },
+    {
+      "MaDiemChuan": "DC-02-3",
+      "MaTruong": "THPT-02",
+      "LoaiDien": "Thuong",
+      "ThuTuNguyenVong": 3,
+      "MucDiem": "26.00",
+      "TrangThai": "ChinhThuc"
+    },
+    {
+      "MaDiemChuan": "DC-03-1",
+      "MaTruong": "THPT-03",
+      "LoaiDien": "Thuong",
+      "ThuTuNguyenVong": 1,
+      "MucDiem": "22.00",
+      "TrangThai": "ChinhThuc"
+    },
+    {
+      "MaDiemChuan": "DC-03-2",
+      "MaTruong": "THPT-03",
+      "LoaiDien": "Thuong",
+      "ThuTuNguyenVong": 2,
+      "MucDiem": "23.00",
+      "TrangThai": "ChinhThuc"
+    },
+    {
+      "MaDiemChuan": "DC-03-3",
+      "MaTruong": "THPT-03",
+      "LoaiDien": "Thuong",
+      "ThuTuNguyenVong": 3,
+      "MucDiem": "24.00",
+      "TrangThai": "ChinhThuc"
+    }
+  ],
+  "DiemThi": [
+    {
+      "MaDiemThi": "DT-01",
+      "TenDiemThi": "Điểm thi THPT Trưng Vương",
+      "DiaDiem": "03 Nguyễn Bỉnh Khiêm, Bến Nghé, Quận 1",
+      "SoPhongThi": 25,
+      "TrangThai": "HoatDong"
+    },
+    {
+      "MaDiemThi": "DT-02",
+      "TenDiemThi": "Điểm thi THPT Bùi Thị Xuân",
+      "DiaDiem": "73 Bùi Thị Xuân, Phạm Ngũ Lão, Quận 1",
+      "SoPhongThi": 30,
+      "TrangThai": "HoatDong"
+    }
+  ],
+  "DonVi": [
+    {
+      "MaDonVi": "SO-TPHCM",
+      "TenDonVi": "Sở Giáo dục và Đào tạo TP.HCM",
+      "LoaiDonVi": "So",
+      "DiaChi": "66-68 Lê Thánh Tôn, Bến Nghé, Quận 1",
+      "KhuVuc": "KhuVuc_1",
+      "SDT": "02838291023",
+      "Email": "sgddt@tphcm.gov.vn",
+      "TrangThai": "HoatDong"
+    },
+    {
+      "MaDonVi": "THCS-01",
+      "TenDonVi": "THCS Võ Trường Toản",
+      "LoaiDonVi": "THCS",
+      "DiaChi": "11 Nguyễn Bỉnh Khiêm, Bến Nghé, Quận 1",
+      "KhuVuc": "KhuVuc_1",
+      "SDT": "02838291880",
+      "Email": "thcs.votruongtoan@hcm.edu.vn",
+      "TrangThai": "HoatDong"
+    },
+    {
+      "MaDonVi": "THCS-02",
+      "TenDonVi": "THCS Trần Văn Ơn",
+      "LoaiDonVi": "THCS",
+      "DiaChi": "161B Nguyễn Văn Thủ, Đa Kao, Quận 1",
+      "KhuVuc": "KhuVuc_1",
+      "SDT": "02838222378",
+      "Email": "thcs.tranvanon@hcm.edu.vn",
+      "TrangThai": "HoatDong"
+    },
+    {
+      "MaDonVi": "THPT-01",
+      "TenDonVi": "THPT Chuyên Lê Hồng Phong",
+      "LoaiDonVi": "THPT",
+      "DiaChi": "235 Nguyễn Văn Cừ, Phường 4, Quận 5",
+      "KhuVuc": "KhuVuc_1",
+      "SDT": "02838398506",
+      "Email": "thpt.lehongphong@hcm.edu.vn",
+      "TrangThai": "HoatDong"
+    },
+    {
+      "MaDonVi": "THPT-02",
+      "TenDonVi": "THPT Nguyễn Thị Minh Khai",
+      "LoaiDonVi": "THPT",
+      "DiaChi": "275 Điện Biên Phủ, Phường 7, Quận 3",
+      "KhuVuc": "KhuVuc_1",
+      "SDT": "02839301490",
+      "Email": "thpt.minhkhai@hcm.edu.vn",
+      "TrangThai": "HoatDong"
+    },
+    {
+      "MaDonVi": "THPT-03",
+      "TenDonVi": "THPT Gia Định",
+      "LoaiDonVi": "THPT",
+      "DiaChi": "44 Đinh Tiên Hoàng, Phường 1, Bình Thạnh",
+      "KhuVuc": "KhuVuc_1",
+      "SDT": "02838412648",
+      "Email": "thpt.giadinh@hcm.edu.vn",
+      "TrangThai": "HoatDong"
+    }
+  ],
+  "DotTuyenSinh": [
+    {
+      "MaDot": "DOT-01",
+      "TenDot": "Đợt 1: Tuyển sinh chính thức",
+      "LoaiDot": "Dot1_ChinhThuc",
+      "NgayBatDau": "2026-06-01",
+      "NgayKetThuc": "2026-07-15",
+      "TrangThai": "DangMo",
+      "MaKy": "KY-2026"
+    },
+    {
+      "MaDot": "DOT-02",
+      "TenDot": "Đợt 2: Xét tuyển bổ sung",
+      "LoaiDot": "Dot2_BoSung",
+      "NgayBatDau": "2026-07-20",
+      "NgayKetThuc": "2026-08-05",
+      "TrangThai": "ChuaMo",
+      "MaKy": "KY-2026"
+    }
+  ],
+  "HoSoThiSinh": [
+    {
+      "MaHoSo": "HS-001",
+      "MaThiSinh": "TS-001",
+      "MaTruongTHCS": "THCS-01",
+      "LopHoc": "9A1",
+      "SoBaoDanh": "100101",
+      "DangKyDuThi": 1,
+      "HinhThucDangKy": "DuThi",
+      "TrangThaiHoSo": "DaDuyet",
+      "DiemUuTien": "1.50",
+      "DiemTrungBinhLop9": "8.80",
+      "MaPhongThi": "PT-01"
+    },
+    {
+      "MaHoSo": "HS-002",
+      "MaThiSinh": "TS-002",
+      "MaTruongTHCS": "THCS-01",
+      "LopHoc": "9A2",
+      "SoBaoDanh": "100102",
+      "DangKyDuThi": 1,
+      "HinhThucDangKy": "DuThi",
+      "TrangThaiHoSo": "DaDuyet",
+      "DiemUuTien": "0.00",
+      "DiemTrungBinhLop9": "9.20",
+      "MaPhongThi": "PT-01"
+    },
+    {
+      "MaHoSo": "HS-003",
+      "MaThiSinh": "TS-003",
+      "MaTruongTHCS": "THCS-01",
+      "LopHoc": "9A3",
+      "SoBaoDanh": "100103",
+      "DangKyDuThi": 1,
+      "HinhThucDangKy": "DuThi",
+      "TrangThaiHoSo": "DaDuyet",
+      "DiemUuTien": "0.50",
+      "DiemTrungBinhLop9": "8.40",
+      "MaPhongThi": "PT-01"
+    },
+    {
+      "MaHoSo": "HS-004",
+      "MaThiSinh": "TS-004",
+      "MaTruongTHCS": "THCS-02",
+      "LopHoc": "9B1",
+      "SoBaoDanh": "100104",
+      "DangKyDuThi": 1,
+      "HinhThucDangKy": "DuThi",
+      "TrangThaiHoSo": "DaDuyet",
+      "DiemUuTien": "0.00",
+      "DiemTrungBinhLop9": "9.00",
+      "MaPhongThi": "PT-02"
+    },
+    {
+      "MaHoSo": "HS-005",
+      "MaThiSinh": "TS-005",
+      "MaTruongTHCS": "THCS-02",
+      "LopHoc": "9B2",
+      "SoBaoDanh": "100105",
+      "DangKyDuThi": 1,
+      "HinhThucDangKy": "DuThi",
+      "TrangThaiHoSo": "DaDuyet",
+      "DiemUuTien": "0.50",
+      "DiemTrungBinhLop9": "8.10",
+      "MaPhongThi": "PT-02"
+    },
+    {
+      "MaHoSo": "HS-006",
+      "MaThiSinh": "TS-006",
+      "MaTruongTHCS": "THCS-01",
+      "LopHoc": "9A1",
+      "SoBaoDanh": "100106",
+      "DangKyDuThi": 1,
+      "HinhThucDangKy": "DuThi",
+      "TrangThaiHoSo": "DaDuyet",
+      "DiemUuTien": "0.00",
+      "DiemTrungBinhLop9": "8.70",
+      "MaPhongThi": "PT-02"
+    }
+  ],
+  "HoiDongThi": [
+    {
+      "MaHoiDong": "HD-CHAM-01",
+      "TenHoiDong": "Hội đồng chấm thi Tuyển sinh 10 TP.HCM",
+      "LoaiHoiDong": "ChamThi",
+      "SoQuyetDinh": "QD-2026/SGD-CMT",
+      "ThoiGianBatDau": "2026-06-08 08:00:00",
+      "ThoiGianKetThuc": "2026-06-18 17:00:00",
+      "MaDiemThi": "DT-01",
+      "TrangThai": "ThanhLap"
+    },
+    {
+      "MaHoiDong": "HD-COI-01",
+      "TenHoiDong": "Hội đồng coi thi Điểm THPT Trưng Vương",
+      "LoaiHoiDong": "CoiThi",
+      "SoQuyetDinh": "QD-2026/SGD-CT",
+      "ThoiGianBatDau": "2026-06-05 07:00:00",
+      "ThoiGianKetThuc": "2026-06-07 17:00:00",
+      "MaDiemThi": "DT-01",
+      "TrangThai": "ThanhLap"
+    },
+    {
+      "MaHoiDong": "HD-PK-01",
+      "TenHoiDong": "Hội đồng phúc khảo bài thi Tuyển sinh 10",
+      "LoaiHoiDong": "PhucKhao",
+      "SoQuyetDinh": "QD-2026/SGD-PK",
+      "ThoiGianBatDau": "2026-06-25 08:00:00",
+      "ThoiGianKetThuc": "2026-07-05 17:00:00",
+      "MaDiemThi": "DT-01",
+      "TrangThai": "ThanhLap"
+    }
+  ],
+  "KetQuaXetTuyen": [
+    {
+      "MaKetQuaXetTuyen": "KQ-001",
+      "MaThiSinh": "TS-001",
+      "MaTruong": "THPT-01",
+      "MaNguyenVong": "NV-001-1",
+      "DiemXetTuyen": "28.50",
+      "KetQua": "TrungTuyenNV1",
+      "TrangThaiDuyet": "DaDuyet",
+      "TrangThaiCongBo": "DaCongBo",
+      "NgayCongBo": "2026-12-06 12:49:02",
+      "DotXetTuyen": "ChinhThuc"
+    },
+    {
+      "MaKetQuaXetTuyen": "KQ-002",
+      "MaThiSinh": "TS-002",
+      "MaTruong": "THPT-01",
+      "MaNguyenVong": "NV-002-1",
+      "DiemXetTuyen": "28.25",
+      "KetQua": "TrungTuyenNV1",
+      "TrangThaiDuyet": "DaDuyet",
+      "TrangThaiCongBo": "DaCongBo",
+      "NgayCongBo": "2026-12-06 12:49:02",
+      "DotXetTuyen": "ChinhThuc"
+    },
+    {
+      "MaKetQuaXetTuyen": "KQ-003",
+      "MaThiSinh": "TS-003",
+      "MaTruong": "THPT-02",
+      "MaNguyenVong": "NV-003-1",
+      "DiemXetTuyen": "23.00",
+      "KetQua": "TrungTuyenNV1",
+      "TrangThaiDuyet": "DaDuyet",
+      "TrangThaiCongBo": "DaCongBo",
+      "NgayCongBo": "2026-12-06 12:49:02",
+      "DotXetTuyen": "ChinhThuc"
+    },
+    {
+      "MaKetQuaXetTuyen": "KQ-004",
+      "MaThiSinh": "TS-004",
+      "MaTruong": "THPT-01",
+      "MaNguyenVong": "NV-004-1",
+      "DiemXetTuyen": "25.50",
+      "KetQua": "KhongTrungTuyen",
+      "TrangThaiDuyet": "DaDuyet",
+      "TrangThaiCongBo": "DaCongBo",
+      "NgayCongBo": "2026-12-06 12:49:02",
+      "DotXetTuyen": "ChinhThuc"
+    },
+    {
+      "MaKetQuaXetTuyen": "KQ-005",
+      "MaThiSinh": "TS-005",
+      "MaTruong": "THPT-02",
+      "MaNguyenVong": "NV-005-1",
+      "DiemXetTuyen": "21.50",
+      "KetQua": "KhongTrungTuyen",
+      "TrangThaiDuyet": "DaDuyet",
+      "TrangThaiCongBo": "DaCongBo",
+      "NgayCongBo": "2026-12-06 12:49:02",
+      "DotXetTuyen": "ChinhThuc"
+    },
+    {
+      "MaKetQuaXetTuyen": "KQ-006",
+      "MaThiSinh": "TS-006",
+      "MaTruong": "THPT-03",
+      "MaNguyenVong": "NV-006-1",
+      "DiemXetTuyen": "24.00",
+      "KetQua": "TrungTuyenNV1",
+      "TrangThaiDuyet": "DaDuyet",
+      "TrangThaiCongBo": "DaCongBo",
+      "NgayCongBo": "2026-12-06 12:49:02",
+      "DotXetTuyen": "ChinhThuc"
+    }
+  ],
+  "KyTuyenSinh": [
+    {
+      "MaKy": "KY-2026",
+      "TenKy": "Kỳ thi Tuyển sinh vào lớp 10 năm học 2026 - 2027",
+      "NamTuyenSinh": 2026,
+      "TrangThai": "DangDienRa"
+    }
+  ],
+  "LichSuDieuChinhDiem": [],
+  "LichThi": [
+    {
+      "MaLichThi": "LT-ANH",
+      "MaMonThi": "ANH",
+      "NgayThi": "2026-06-06",
+      "BuoiThi": "Chieu",
+      "ThoiGianBatDau": "14:00:00",
+      "ThoiLuongPhut": 90
+    },
+    {
+      "MaLichThi": "LT-TOAN",
+      "MaMonThi": "TOAN",
+      "NgayThi": "2026-06-07",
+      "BuoiThi": "Sang",
+      "ThoiGianBatDau": "08:00:00",
+      "ThoiLuongPhut": 120
+    },
+    {
+      "MaLichThi": "LT-VAN",
+      "MaMonThi": "VAN",
+      "NgayThi": "2026-06-06",
+      "BuoiThi": "Sang",
+      "ThoiGianBatDau": "08:00:00",
+      "ThoiLuongPhut": 120
+    }
+  ],
+  "MonThi": [
+    {
+      "MaMonThi": "ANH",
+      "TenMonThi": "Ngoại Ngữ (Tiếng Anh)",
+      "HeSo": "1.0",
+      "TrangThaiKhoaDiem": "DangMo",
+      "TrangThaiCongBo": "DaCongBo",
+      "TienDoNhapDiem": "100.00"
+    },
+    {
+      "MaMonThi": "TOAN",
+      "TenMonThi": "Toán",
+      "HeSo": "1.0",
+      "TrangThaiKhoaDiem": "DangMo",
+      "TrangThaiCongBo": "DaCongBo",
+      "TienDoNhapDiem": "100.00"
+    },
+    {
+      "MaMonThi": "VAN",
+      "TenMonThi": "Ngữ Văn",
+      "HeSo": "1.0",
+      "TrangThaiKhoaDiem": "DangMo",
+      "TrangThaiCongBo": "DaCongBo",
+      "TienDoNhapDiem": "100.00"
+    }
+  ],
+  "NguyenVong": [
+    {
+      "MaNguyenVong": "NV-001-1",
+      "MaThiSinh": "TS-001",
+      "MaTruong": "THPT-01",
+      "ThuTuNguyenVong": 1,
+      "LoaiDien": "Thuong",
+      "TrangThai": "HopLe"
+    },
+    {
+      "MaNguyenVong": "NV-001-2",
+      "MaThiSinh": "TS-001",
+      "MaTruong": "THPT-02",
+      "ThuTuNguyenVong": 2,
+      "LoaiDien": "Thuong",
+      "TrangThai": "HopLe"
+    },
+    {
+      "MaNguyenVong": "NV-001-3",
+      "MaThiSinh": "TS-001",
+      "MaTruong": "THPT-03",
+      "ThuTuNguyenVong": 3,
+      "LoaiDien": "Thuong",
+      "TrangThai": "HopLe"
+    },
+    {
+      "MaNguyenVong": "NV-002-1",
+      "MaThiSinh": "TS-002",
+      "MaTruong": "THPT-01",
+      "ThuTuNguyenVong": 1,
+      "LoaiDien": "Thuong",
+      "TrangThai": "HopLe"
+    },
+    {
+      "MaNguyenVong": "NV-002-2",
+      "MaThiSinh": "TS-002",
+      "MaTruong": "THPT-02",
+      "ThuTuNguyenVong": 2,
+      "LoaiDien": "Thuong",
+      "TrangThai": "HopLe"
+    },
+    {
+      "MaNguyenVong": "NV-002-3",
+      "MaThiSinh": "TS-002",
+      "MaTruong": "THPT-03",
+      "ThuTuNguyenVong": 3,
+      "LoaiDien": "Thuong",
+      "TrangThai": "HopLe"
+    },
+    {
+      "MaNguyenVong": "NV-003-1",
+      "MaThiSinh": "TS-003",
+      "MaTruong": "THPT-02",
+      "ThuTuNguyenVong": 1,
+      "LoaiDien": "Thuong",
+      "TrangThai": "HopLe"
+    },
+    {
+      "MaNguyenVong": "NV-003-2",
+      "MaThiSinh": "TS-003",
+      "MaTruong": "THPT-03",
+      "ThuTuNguyenVong": 2,
+      "LoaiDien": "Thuong",
+      "TrangThai": "HopLe"
+    },
+    {
+      "MaNguyenVong": "NV-004-1",
+      "MaThiSinh": "TS-004",
+      "MaTruong": "THPT-01",
+      "ThuTuNguyenVong": 1,
+      "LoaiDien": "Thuong",
+      "TrangThai": "HopLe"
+    },
+    {
+      "MaNguyenVong": "NV-004-2",
+      "MaThiSinh": "TS-004",
+      "MaTruong": "THPT-03",
+      "ThuTuNguyenVong": 2,
+      "LoaiDien": "Thuong",
+      "TrangThai": "HopLe"
+    },
+    {
+      "MaNguyenVong": "NV-005-1",
+      "MaThiSinh": "TS-005",
+      "MaTruong": "THPT-02",
+      "ThuTuNguyenVong": 1,
+      "LoaiDien": "Thuong",
+      "TrangThai": "HopLe"
+    },
+    {
+      "MaNguyenVong": "NV-005-2",
+      "MaThiSinh": "TS-005",
+      "MaTruong": "THPT-03",
+      "ThuTuNguyenVong": 2,
+      "LoaiDien": "Thuong",
+      "TrangThai": "HopLe"
+    },
+    {
+      "MaNguyenVong": "NV-006-1",
+      "MaThiSinh": "TS-006",
+      "MaTruong": "THPT-03",
+      "ThuTuNguyenVong": 1,
+      "LoaiDien": "Thuong",
+      "TrangThai": "HopLe"
+    }
+  ],
+  "NhatKyHeThong": [
+    {
+      "MaNhatKy": "NK-001",
+      "HanhDong": "KhoiTaoHeThong",
+      "ThoiGian": "2026-12-06 12:49:02",
+      "MaTaiKhoan": "TK-ADMIN",
+      "DoiTuongTacDong": "HeThong",
+      "MaDoiTuong": "SYS-INIT",
+      "DuLieuCu": null,
+      "DuLieuMoi": "Khoi tao he thong thanh cong",
+      "LyDo": "Cai dat ban dau",
+      "FileMinhChung": null
+    },
+    {
+      "MaNhatKy": "NK-002",
+      "HanhDong": "CongBoDiemThi",
+      "ThoiGian": "2026-12-06 12:49:02",
+      "MaTaiKhoan": "TK-SOGDDT",
+      "DoiTuongTacDong": "MonThi",
+      "MaDoiTuong": "ALL",
+      "DuLieuCu": "ChuaCongBo",
+      "DuLieuMoi": "DaCongBo",
+      "LyDo": "Hoan tat nhap diem toan tinh",
+      "FileMinhChung": null
+    },
+    {
+      "MaNhatKy": "NK-003",
+      "HanhDong": "ChayXetTuyen",
+      "ThoiGian": "2026-12-06 12:49:02",
+      "MaTaiKhoan": "TK-SOGDDT",
+      "DoiTuongTacDong": "XetTuyen",
+      "MaDoiTuong": "DOT-01",
+      "DuLieuCu": null,
+      "DuLieuMoi": "Chay thuat toan xet tuyen chinh thuc dot 1",
+      "LyDo": "Theo quy che tuyen sinh",
+      "FileMinhChung": null
+    },
+    {
+      "MaNhatKy": "NK-6b14f74ec0797",
+      "HanhDong": "DangNhap",
+      "ThoiGian": "2026-12-06 12:49:02",
+      "MaTaiKhoan": "TK-ADMIN",
+      "DoiTuongTacDong": "TaiKhoan",
+      "MaDoiTuong": "TK-ADMIN",
+      "DuLieuCu": null,
+      "DuLieuMoi": "Dang nhap thanh cong",
+      "LyDo": "Nguoi dung dang nhap",
+      "FileMinhChung": null
+    }
+  ],
+  "PhanCongChamThi": [],
+  "PhanCongCoiThi": [
+    {
+      "MaPhanCong": "PC-01",
+      "MaCanBo": "CB-02",
+      "MaPhongThi": "PT-01",
+      "MaLichThi": "LT-VAN",
+      "VaiTroCoiThi": "GiamThi_1",
+      "TrangThai": "DaPhanCong",
+      "LyDoHuy": null
+    },
+    {
+      "MaPhanCong": "PC-02",
+      "MaCanBo": "CB-04",
+      "MaPhongThi": "PT-01",
+      "MaLichThi": "LT-VAN",
+      "VaiTroCoiThi": "GiamThi_2",
+      "TrangThai": "DaPhanCong",
+      "LyDoHuy": null
+    },
+    {
+      "MaPhanCong": "PC-03",
+      "MaCanBo": "CB-03",
+      "MaPhongThi": "PT-02",
+      "MaLichThi": "LT-TOAN",
+      "VaiTroCoiThi": "GiamThi_1",
+      "TrangThai": "DaPhanCong",
+      "LyDoHuy": null
+    }
+  ],
+  "PhongThi": [
+    {
+      "MaPhongThi": "PT-01",
+      "TenPhong": "Phòng thi 01 - Tầng 1",
+      "MaDiemThi": "DT-01",
+      "SucChua": 24,
+      "TrangThai": "KhaDung"
+    },
+    {
+      "MaPhongThi": "PT-02",
+      "TenPhong": "Phòng thi 02 - Tầng 1",
+      "MaDiemThi": "DT-01",
+      "SucChua": 24,
+      "TrangThai": "KhaDung"
+    },
+    {
+      "MaPhongThi": "PT-03",
+      "TenPhong": "Phòng thi 03 - Tầng 2",
+      "MaDiemThi": "DT-01",
+      "SucChua": 24,
+      "TrangThai": "KhaDung"
+    }
+  ],
+  "PhucKhao": [],
+  "TaiKhoan": [
+    {
+      "MaTaiKhoan": "TK-ADMIN",
+      "TenDangNhap": "admin_system",
+      "MatKhauBam": "$2y$10$I7DpTt3aYZ0x.fJ3Bf68hOFgTGDXwkqJz.Vy1h3rXsbjZ6GK5Gp7O",
+      "VaiTro": "Admin",
+      "QuyenTruyCap": "ALL",
+      "Email": "admin@sgddt.hcm.edu.vn",
+      "Sdt": "0901234567",
+      "TrangThai": "KichHoat",
+      "NgayCap": "2026-12-06 12:49:02"
+    },
+    {
+      "MaTaiKhoan": "TK-CHAMTHI",
+      "TenDangNhap": "thuky_chamthi",
+      "MatKhauBam": "$2y$10$I7DpTt3aYZ0x.fJ3Bf68hOFgTGDXwkqJz.Vy1h3rXsbjZ6GK5Gp7O",
+      "VaiTro": "ThuKyChamThi",
+      "QuyenTruyCap": "GRADING_ENTRY",
+      "Email": "chamthi.hcm@sgddt.edu.vn",
+      "Sdt": "0905678901",
+      "TrangThai": "KichHoat",
+      "NgayCap": "2026-12-06 12:49:02"
+    },
+    {
+      "MaTaiKhoan": "TK-COITHI",
+      "TenDangNhap": "thuky_coithi",
+      "MatKhauBam": "$2y$10$I7DpTt3aYZ0x.fJ3Bf68hOFgTGDXwkqJz.Vy1h3rXsbjZ6GK5Gp7O",
+      "VaiTro": "ThuKyCoiThi",
+      "QuyenTruyCap": "EXAM_PROCTOR",
+      "Email": "coithi.hcm@sgddt.edu.vn",
+      "Sdt": "0905123456",
+      "TrangThai": "KichHoat",
+      "NgayCap": "2026-12-06 12:49:02"
+    },
+    {
+      "MaTaiKhoan": "TK-PHUCKHAO",
+      "TenDangNhap": "thuky_phuckhao",
+      "MatKhauBam": "$2y$10$I7DpTt3aYZ0x.fJ3Bf68hOFgTGDXwkqJz.Vy1h3rXsbjZ6GK5Gp7O",
+      "VaiTro": "ThuKyPhucKhao",
+      "QuyenTruyCap": "APPEAL_MANAGEMENT",
+      "Email": "phuckhao.hcm@sgddt.edu.vn",
+      "Sdt": "0905987654",
+      "TrangThai": "KichHoat",
+      "NgayCap": "2026-12-06 12:49:02"
+    },
+    {
+      "MaTaiKhoan": "TK-SOGDDT",
+      "TenDangNhap": "canbo_sogddt",
+      "MatKhauBam": "$2y$10$I7DpTt3aYZ0x.fJ3Bf68hOFgTGDXwkqJz.Vy1h3rXsbjZ6GK5Gp7O",
+      "VaiTro": "SoGDDT",
+      "QuyenTruyCap": "MANAGEMENT",
+      "Email": "phongkhaothi@sgddt.hcm.edu.vn",
+      "Sdt": "0902345678",
+      "TrangThai": "KichHoat",
+      "NgayCap": "2026-12-06 12:49:02"
+    },
+    {
+      "MaTaiKhoan": "TK-STUDENT01",
+      "TenDangNhap": "100101",
+      "MatKhauBam": "$2y$10$I7DpTt3aYZ0x.fJ3Bf68hOFgTGDXwkqJz.Vy1h3rXsbjZ6GK5Gp7O",
+      "VaiTro": "ThiSinh",
+      "QuyenTruyCap": "STUDENT_PORTAL",
+      "Email": "minh.nguyen@gmail.com",
+      "Sdt": "0906789012",
+      "TrangThai": "KichHoat",
+      "NgayCap": "2026-12-06 12:49:02"
+    },
+    {
+      "MaTaiKhoan": "TK-STUDENT02",
+      "TenDangNhap": "100102",
+      "MatKhauBam": "$2y$10$I7DpTt3aYZ0x.fJ3Bf68hOFgTGDXwkqJz.Vy1h3rXsbjZ6GK5Gp7O",
+      "VaiTro": "ThiSinh",
+      "QuyenTruyCap": "STUDENT_PORTAL",
+      "Email": "tuyet.tran@gmail.com",
+      "Sdt": "0907890123",
+      "TrangThai": "KichHoat",
+      "NgayCap": "2026-12-06 12:49:02"
+    },
+    {
+      "MaTaiKhoan": "TK-STUDENT03",
+      "TenDangNhap": "100103",
+      "MatKhauBam": "$2y$10$I7DpTt3aYZ0x.fJ3Bf68hOFgTGDXwkqJz.Vy1h3rXsbjZ6GK5Gp7O",
+      "VaiTro": "ThiSinh",
+      "QuyenTruyCap": "STUDENT_PORTAL",
+      "Email": "bao.le@gmail.com",
+      "Sdt": "0908901234",
+      "TrangThai": "KichHoat",
+      "NgayCap": "2026-12-06 12:49:02"
+    },
+    {
+      "MaTaiKhoan": "TK-THCS01",
+      "TenDangNhap": "thcs_votruongtoan",
+      "MatKhauBam": "$2y$10$I7DpTt3aYZ0x.fJ3Bf68hOFgTGDXwkqJz.Vy1h3rXsbjZ6GK5Gp7O",
+      "VaiTro": "THCS",
+      "QuyenTruyCap": "THCS_DATA",
+      "Email": "thcs.votruongtoan@hcm.edu.vn",
+      "Sdt": "0903456789",
+      "TrangThai": "KichHoat",
+      "NgayCap": "2026-12-06 12:49:02"
+    },
+    {
+      "MaTaiKhoan": "TK-THPT01",
+      "TenDangNhap": "thpt_lehongphong",
+      "MatKhauBam": "$2y$10$I7DpTt3aYZ0x.fJ3Bf68hOFgTGDXwkqJz.Vy1h3rXsbjZ6GK5Gp7O",
+      "VaiTro": "THPT",
+      "QuyenTruyCap": "THPT_DATA",
+      "Email": "thpt.lehongphong@hcm.edu.vn",
+      "Sdt": "0904567890",
+      "TrangThai": "KichHoat",
+      "NgayCap": "2026-12-06 12:49:02"
+    }
+  ],
+  "ThanhVienHoiDong": [],
+  "ThiSinh": [
+    {
+      "MaThiSinh": "TS-001",
+      "HoTen": "Nguyễn Hoàng Minh",
+      "NgaySinh": "2011-03-15",
+      "GioiTinh": "Nam",
+      "CCCD": "079208001234",
+      "DiaChi": "12 Nguyễn Bỉnh Khiêm, Quận 1",
+      "Email": "minh.nguyen@gmail.com",
+      "Sdt": "0906789012",
+      "MaTaiKhoan": "TK-STUDENT01"
+    },
+    {
+      "MaThiSinh": "TS-002",
+      "HoTen": "Trần Thị Ánh Tuyết",
+      "NgaySinh": "2011-07-22",
+      "GioiTinh": "Nu",
+      "CCCD": "079308005678",
+      "DiaChi": "45 Lê Duẩn, Quận 1",
+      "Email": "tuyet.tran@gmail.com",
+      "Sdt": "0907890123",
+      "MaTaiKhoan": "TK-STUDENT02"
+    },
+    {
+      "MaThiSinh": "TS-003",
+      "HoTen": "Lê Quốc Bảo",
+      "NgaySinh": "2011-11-05",
+      "GioiTinh": "Nam",
+      "CCCD": "079208009012",
+      "DiaChi": "88 Nam Kỳ Khởi Nghĩa, Quận 3",
+      "Email": "bao.le@gmail.com",
+      "Sdt": "0908901234",
+      "MaTaiKhoan": "TK-STUDENT03"
+    },
+    {
+      "MaThiSinh": "TS-004",
+      "HoTen": "Võ Thị Mỹ Duyên",
+      "NgaySinh": "2011-05-18",
+      "GioiTinh": "Nu",
+      "CCCD": "079308003456",
+      "DiaChi": "20 Hai Bà Trưng, Quận 1",
+      "Email": "myduyen.vo@gmail.com",
+      "Sdt": "0908123456",
+      "MaTaiKhoan": null
+    },
+    {
+      "MaThiSinh": "TS-005",
+      "HoTen": "Hoàng Nhật Quang",
+      "NgaySinh": "2011-09-09",
+      "GioiTinh": "Nam",
+      "CCCD": "079208007890",
+      "DiaChi": "15 CMT8, Quận 3",
+      "Email": "quang.hoang@gmail.com",
+      "Sdt": "0908234567",
+      "MaTaiKhoan": null
+    },
+    {
+      "MaThiSinh": "TS-006",
+      "HoTen": "Đặng Mai Phương",
+      "NgaySinh": "2011-02-14",
+      "GioiTinh": "Nu",
+      "CCCD": "079308008899",
+      "DiaChi": "100 Pastuer, Quận 1",
+      "Email": "phuong.dang@gmail.com",
+      "Sdt": "0908345678",
+      "MaTaiKhoan": null
+    }
+  ],
+  "TruongTHPT": [
+    {
+      "MaTruong": "THPT-01",
+      "TongChiTieu": 750,
+      "TrangThaiHoatDong": "HoatDong"
+    },
+    {
+      "MaTruong": "THPT-02",
+      "TongChiTieu": 680,
+      "TrangThaiHoatDong": "HoatDong"
+    },
+    {
+      "MaTruong": "THPT-03",
+      "TongChiTieu": 700,
+      "TrangThaiHoatDong": "HoatDong"
+    }
+  ],
+  "XacNhanNhapHoc": [
+    {
+      "MaXacNhan": "NNH-001",
+      "MaThiSinh": "TS-001",
+      "MaKetQuaXetTuyen": "KQ-001",
+      "TrangThaiXacNhan": "DaNhapHoc",
+      "ThoiGianXacNhan": "2026-12-06 12:49:02"
+    }
+  ],
+  "YeuCauChinhSuaHoSo": []
+}

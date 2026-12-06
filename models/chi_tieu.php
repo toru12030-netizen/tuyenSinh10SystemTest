@@ -16,17 +16,22 @@ class ChiTieu {
     public static function create($data) {
         $db = DB::getInstance();
         if (!$db) return false;
-        $sql = "INSERT INTO ChiTieuTuyenSinh (MaChiTieu, MaTruong, NamHoc, TongChiTieu, LoaiDien, SoLuong, TrangThai)
-                VALUES (:MaChiTieu, :MaTruong, :NamHoc, :TongChiTieu, :LoaiDien, :SoLuong, 'HieuLuc')";
-        $stmt = $db->prepare($sql);
-        return $stmt->execute([
-            'MaChiTieu' => $data['MaChiTieu'],
-            'MaTruong' => $data['MaTruong'],
-            'NamHoc' => intval($data['NamHoc']),
-            'TongChiTieu' => intval($data['TongChiTieu']),
-            'LoaiDien' => $data['LoaiDien'] ?? 'Thuong',
-            'SoLuong' => intval($data['SoLuong'])
-        ]);
+        try {
+            $sql = "INSERT INTO ChiTieuTuyenSinh (MaChiTieu, MaTruong, NamHoc, TongChiTieu, LoaiDien, SoLuong, TrangThai)
+                    VALUES (:MaChiTieu, :MaTruong, :NamHoc, :TongChiTieu, :LoaiDien, :SoLuong, 'HieuLuc')";
+            $stmt = $db->prepare($sql);
+            return $stmt->execute([
+                'MaChiTieu' => $data['MaChiTieu'],
+                'MaTruong' => $data['MaTruong'],
+                'NamHoc' => intval($data['NamHoc']),
+                'TongChiTieu' => intval($data['TongChiTieu']),
+                'LoaiDien' => $data['LoaiDien'] ?? 'Thuong',
+                'SoLuong' => intval($data['SoLuong'])
+            ]);
+        } catch (PDOException $e) {
+            if ($e->getCode() === '23000') return false;
+            throw $e;
+        }
     }
 
     public static function getAllDiemChuan() {

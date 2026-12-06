@@ -33,9 +33,13 @@ class AdminController extends BaseController {
     public function users() {
         $this->requireAuth(['Admin']);
         $users = TaiKhoan::all();
+        $oldUser = $_SESSION['old_user'] ?? [];
+        unset($_SESSION['old_user']);
         $this->render('users', [
             'title' => 'Quản Lý Tài Khoản Người Dùng',
-            'users' => $users
+            'users' => $users,
+            'oldUser' => $oldUser,
+            'userError' => !empty($oldUser) ? ($_SESSION['flash']['message'] ?? '') : ''
         ]);
     }
 
@@ -45,7 +49,7 @@ class AdminController extends BaseController {
             $data = [
                 'MaTaiKhoan' => 'TK-' . strtoupper(substr(uniqid(), -6)),
                 'TenDangNhap' => trim($_POST['username'] ?? ''),
-                'MatKhau' => trim($_POST['password'] ?? '123'),
+                'MatKhau' => $_POST['password'] ?? '',
                 'VaiTro' => trim($_POST['role'] ?? 'THCS'),
                 'Email' => trim($_POST['email'] ?? ''),
                 'Sdt' => trim($_POST['phone'] ?? ''),
@@ -53,9 +57,11 @@ class AdminController extends BaseController {
             ];
 
             if (TaiKhoan::create($data)) {
+                unset($_SESSION['old_user']);
                 $this->setFlash('success', 'Thêm tài khoản mới thành công.');
             } else {
-                $this->setFlash('danger', 'Tên đăng nhập đã tồn tại hoặc dữ liệu không hợp lệ.');
+                $_SESSION['old_user'] = array_intersect_key($data, array_flip(['TenDangNhap', 'VaiTro', 'Email', 'Sdt']));
+                $this->setFlash('danger', TaiKhoan::getLastError());
             }
         }
         $this->redirect('admin', 'users');

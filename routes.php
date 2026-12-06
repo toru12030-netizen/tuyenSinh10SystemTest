@@ -7,7 +7,7 @@ $controllers = [
     'pages' => ['home', 'error'],
     'auth' => ['login', 'processLogin', 'logout', 'quickLogin'],
     'admin' => ['index', 'users', 'createUser', 'deleteUser', 'schools', 'createSchool', 'deleteSchool', 'quotas', 'createQuota', 'logs'],
-    'sogddt' => ['index', 'councils', 'phach', 'admission', 'runAdmission', 'publish', 'statistics'],
+    'sogddt' => ['index', 'councils', 'createCouncil', 'phach', 'admission', 'runAdmission', 'publish', 'statistics'],
     'thcs' => ['index', 'createCandidate', 'editCandidate', 'deleteCandidate'],
     'thpt' => ['index', 'results', 'supplementary', 'runSupplementary'],
     'coithi' => ['index', 'assign', 'deleteAssign'],
@@ -17,7 +17,7 @@ $controllers = [
 ];
 
 // Kiểm tra xem controller và action có hợp lệ trong danh sách không
-if (!array_key_exists($controller, $controllers) || !in_array($action, $controllers[$controller])) {
+if (!is_string($controller) || !is_string($action) || !array_key_exists($controller, $controllers) || !in_array($action, $controllers[$controller], true)) {
     $controller = 'pages';
     $action = 'error';
 }

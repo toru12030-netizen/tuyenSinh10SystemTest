@@ -64,7 +64,18 @@ class ThiSinh {
         return $stmt->fetch() ?: null;
     }
 
+    private static function validData($tsData, $hsData) {
+        $date = DateTime::createFromFormat('!Y-m-d', $tsData['NgaySinh'] ?? '');
+        return trim($tsData['HoTen'] ?? '') !== ''
+            && $date && $date->format('Y-m-d') === $tsData['NgaySinh']
+            && preg_match('/^[0-9]{12}$/D', $tsData['CCCD'] ?? '')
+            && in_array($tsData['GioiTinh'] ?? '', ['Nam', 'Nu', 'Khac'], true)
+            && is_numeric($hsData['DiemUuTien'] ?? null) && $hsData['DiemUuTien'] >= 0 && $hsData['DiemUuTien'] <= 5
+            && is_numeric($hsData['DiemTrungBinhLop9'] ?? null) && $hsData['DiemTrungBinhLop9'] >= 0 && $hsData['DiemTrungBinhLop9'] <= 10;
+    }
+
     public static function create($tsData, $hsData) {
+        if (!self::validData($tsData, $hsData) || !preg_match('/^[0-9]{6}$/D', $hsData['SoBaoDanh'] ?? '')) return false;
         $db = DB::getInstance();
         if (!$db) return false;
         try {
@@ -72,7 +83,7 @@ class ThiSinh {
             // 1. Tạo tài khoản đăng nhập thí sinh (SBD làm username, MK mặc định: 123)
             require_once('models/tai_khoan.php');
             $accountId = 'TK-TS-' . $tsData['MaThiSinh'];
-            TaiKhoan::create([
+            $created = TaiKhoan::create([
                 'MaTaiKhoan' => $accountId,
                 'TenDangNhap' => $hsData['SoBaoDanh'],
                 'MatKhau' => '123',
@@ -81,6 +92,8 @@ class ThiSinh {
                 'Email' => $tsData['Email'] ?? null,
                 'Sdt' => $tsData['Sdt'] ?? null
             ]);
+
+            if (!$created) { $db->rollBack(); return false; }
 
             // 2. Tạo bản ghi ThiSinh
             $stmt1 = $db->prepare("INSERT INTO ThiSinh (MaThiSinh, HoTen, NgaySinh, GioiTinh, CCCD, DiaChi, Email, Sdt, MaTaiKhoan)
@@ -121,6 +134,7 @@ class ThiSinh {
     }
 
     public static function update($maThiSinh, $tsData, $hsData) {
+        if (!self::validData($tsData, $hsData)) return false;
         $db = DB::getInstance();
         if (!$db) return false;
         try {
@@ -156,7 +170,12 @@ class ThiSinh {
     public static function delete($maThiSinh) {
         $db = DB::getInstance();
         if (!$db) return false;
-        $stmt = $db->prepare("DELETE FROM ThiSinh WHERE MaThiSinh = :id");
-        return $stmt->execute(['id' => $maThiSinh]);
+        try {
+            $stmt = $db->prepare("DELETE FROM ThiSinh WHERE MaThiSinh = :id");
+            return $stmt->execute(['id' => $maThiSinh]);
+        } catch (PDOException $e) {
+            if ($e->getCode() === '23000') return false;
+            throw $e;
+        }
     }
 }

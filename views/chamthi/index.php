@@ -86,9 +86,13 @@
                         </span>
                     </td>
                     <td>
+                        <?php if ($ex['TrangThaiKhoaDiem'] === 'DaKhoa'): ?>
+                        <span style="color: #64748b; font-size: 13px;">Chỉ xem (đã khóa)</span>
+                        <?php else: ?>
                         <button class="btn btn-outline btn-sm" onclick="openScoreModal('<?= $ex['MaBaiThi'] ?>', '<?= $ex['MaPhach'] ?>', '<?= $ex['DiemVong1'] ?? '' ?>', '<?= $ex['DiemVong2'] ?? '' ?>', '<?= $ex['DiemVong3'] ?? '' ?>')">
                             ✏️ Nhập / Sửa Điểm
                         </button>
+                        <?php endif; ?>
                     </td>
                 </tr>
                 <?php endforeach; ?>

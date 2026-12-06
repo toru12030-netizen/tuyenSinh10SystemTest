@@ -1,0 +1,90 @@
+PASS: admin/index 
+PASS: admin/users 
+PASS: admin/schools 
+PASS: admin/quotas 
+PASS: admin/logs 
+PASS: sogddt/index 
+PASS: sogddt/councils 
+PASS: sogddt/phach 
+PASS: sogddt/admission 
+PASS: sogddt/statistics 
+PASS: thcs/index 
+PASS: thpt/index 
+PASS: thpt/results 
+PASS: thpt/supplementary 
+PASS: coithi/index 
+PASS: chamthi/index 
+PASS: chamthi/scores 
+PASS: phuckhao/index 
+PASS: thisinh/index 
+PASS: thisinh/profile 
+PASS: thisinh/preferences 
+PASS: thisinh/scores 
+PASS: thisinh/admission 
+PASS: thisinh/appeal 
+PASS: auth/login 
+PASS: pages/error 
+PASS: Seed password works
+PASS: Default password cannot bypass changed password
+PASS: Changed password works
+PASS: Reject nonnumeric score
+PASS: Reject negative score
+PASS: Reject score above ten
+PASS: Accept zero arbitration score
+PASS: Persist zero arbitration score
+PASS: Locked subject rejects edits
+PASS: Missing exam rejects edits
+PASS: Unpublished scores stay private
+PASS: Published scores visible
+PASS: Reject duplicate schools
+PASS: Reject invalid enrollment result
+PASS: Reject invalid enrollment status
+PASS: Run admission: OK
+PASS: Admission requires explicit publication
+PASS: Publish admission
+PASS: Admission can run again
+PASS: Legacy seed rejects wrong password
+PASS: Legacy seed upgrades to valid bcrypt
+PASS: Reject plaintext password storage
+PASS: Anonymous guard
+PASS: Role guard
+PASS: Allowed role guard
+PASS: Unlinked account cannot access another student
+PASS: Create candidate with linked account and dossier
+PASS: New candidate can log in
+PASS: Update candidate
+PASS: Read updated candidate
+PASS: Delete candidate
+PASS: Clean candidate account
+PASS: Create school
+PASS: Create quota
+PASS: Delete school with dependent quota
+PASS: Duplicate username returns failure
+PASS: Reject incomplete candidate
+PASS: Reject missing NV1
+PASS: Reject gap in preference ranks
+PASS: Reject missing appeal
+PASS: Reject nonnumeric appeal score
+PASS: Detect proctor conflict
+PASS: Create appeal from official score
+PASS: Ignore client supplied appeal score
+PASS: Update appeal
+PASS: Appeal updates official exam score
+PASS: Reject duplicate appeal
+PASS: Admission with small quotas
+PASS: NV1 wins over earlier school NV2
+PASS: Never exceed quota one
+PASS: Carry unused NV2 capacity to NV3
+PASS: Admitted filter excludes failed candidates
+PASS: Supplementary cannot move an admitted candidate
+PASS: Admission tolerates incomplete scores
+PASS: Incomplete candidate is not admitted with zero-filled marks
+PASS: Confirm admitted enrollment
+PASS: Update existing enrollment confirmation
+PASS: Reject another candidate result
+PASS: Published results freeze preferences
+PASS: Admit eligible supplementary candidate into vacant school
+PASS: Supplementary result requires publication
+PASS: Admission with zero quotas
+PASS: Zero quota never defaults to 700
+Completed 89 checks.

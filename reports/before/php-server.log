@@ -1,0 +1,466 @@
+[Sun Dec  6 12:48:53 2026] PHP 8.2.4 Development Server (http://127.0.0.1:54140) started
+[Sun Dec  6 12:48:53 2026] 127.0.0.1:54143 Accepted
+[Sun Dec  6 12:48:53 2026] 127.0.0.1:54143 [200]: GET /
+[Sun Dec  6 12:48:53 2026] 127.0.0.1:54143 Closing
+[Sun Dec  6 12:48:53 2026] 127.0.0.1:54150 Accepted
+[Sun Dec  6 12:48:53 2026] 127.0.0.1:54150 [302]: POST /index.php?controller=auth&action=processLogin
+[Sun Dec  6 12:48:53 2026] 127.0.0.1:54150 Closing
+[Sun Dec  6 12:48:53 2026] 127.0.0.1:54152 Accepted
+[Sun Dec  6 12:48:53 2026] 127.0.0.1:54152 [200]: GET /index.php?controller=admin&action=index
+[Sun Dec  6 12:48:53 2026] 127.0.0.1:54152 Closing
+[Sun Dec  6 12:48:53 2026] 127.0.0.1:54154 Accepted
+[Sun Dec  6 12:48:53 2026] 127.0.0.1:54154 [302]: POST /index.php?controller=admin&action=createUser
+[Sun Dec  6 12:48:53 2026] 127.0.0.1:54154 Closing
+[Sun Dec  6 12:48:53 2026] 127.0.0.1:54156 Accepted
+[Sun Dec  6 12:48:53 2026] 127.0.0.1:54156 [200]: GET /index.php?controller=admin&action=users
+[Sun Dec  6 12:48:53 2026] 127.0.0.1:54156 Closing
+[Sun Dec  6 12:48:54 2026] 127.0.0.1:54168 Accepted
+[Sun Dec  6 12:48:54 2026] 127.0.0.1:54168 [302]: POST /index.php?controller=auth&action=processLogin
+[Sun Dec  6 12:48:54 2026] 127.0.0.1:54168 Closing
+[Sun Dec  6 12:48:54 2026] 127.0.0.1:54170 Accepted
+[Sun Dec  6 12:48:54 2026] 127.0.0.1:54170 [200]: GET /index.php?controller=admin&action=index
+[Sun Dec  6 12:48:54 2026] 127.0.0.1:54170 Closing
+[Sun Dec  6 12:48:54 2026] 127.0.0.1:54174 Accepted
+[Sun Dec  6 12:48:54 2026] 127.0.0.1:54174 [302]: POST /index.php?controller=admin&action=createUser
+[Sun Dec  6 12:48:54 2026] 127.0.0.1:54174 Closing
+[Sun Dec  6 12:48:54 2026] 127.0.0.1:54176 Accepted
+[Sun Dec  6 12:48:54 2026] 127.0.0.1:54176 [200]: GET /index.php?controller=admin&action=users
+[Sun Dec  6 12:48:54 2026] 127.0.0.1:54176 Closing
+[Sun Dec  6 12:48:55 2026] 127.0.0.1:54186 Accepted
+[Sun Dec  6 12:48:55 2026] 127.0.0.1:54186 [302]: POST /index.php?controller=auth&action=processLogin
+[Sun Dec  6 12:48:55 2026] 127.0.0.1:54186 Closing
+[Sun Dec  6 12:48:55 2026] 127.0.0.1:54188 Accepted
+[Sun Dec  6 12:48:55 2026] 127.0.0.1:54188 [200]: GET /index.php?controller=thisinh&action=index
+[Sun Dec  6 12:48:55 2026] 127.0.0.1:54188 Closing
+[Sun Dec  6 12:48:55 2026] 127.0.0.1:54192 Accepted
+[Sun Dec  6 12:48:55 2026] 127.0.0.1:54192 [302]: POST /index.php?controller=admin&action=createUser
+[Sun Dec  6 12:48:55 2026] 127.0.0.1:54192 Closing
+[Sun Dec  6 12:48:55 2026] 127.0.0.1:54193 Accepted
+[Sun Dec  6 12:48:55 2026] 127.0.0.1:54193 [302]: GET /index.php?controller=auth&action=login
+[Sun Dec  6 12:48:55 2026] 127.0.0.1:54193 Closing
+[Sun Dec  6 12:48:55 2026] 127.0.0.1:54194 Accepted
+[Sun Dec  6 12:48:55 2026] 127.0.0.1:54194 [200]: GET /index.php?controller=thisinh&action=index
+[Sun Dec  6 12:48:55 2026] 127.0.0.1:54194 Closing
+[Sun Dec  6 12:48:55 2026] 127.0.0.1:54205 Accepted
+[Sun Dec  6 12:48:55 2026] 127.0.0.1:54205 [302]: POST /index.php?controller=auth&action=processLogin
+[Sun Dec  6 12:48:55 2026] 127.0.0.1:54205 Closing
+[Sun Dec  6 12:48:55 2026] 127.0.0.1:54207 Accepted
+[Sun Dec  6 12:48:55 2026] 127.0.0.1:54207 [200]: GET /index.php?controller=chamthi&action=index
+[Sun Dec  6 12:48:55 2026] 127.0.0.1:54207 Closing
+[Sun Dec  6 12:48:56 2026] 127.0.0.1:54213 Accepted
+[Sun Dec  6 12:48:56 2026] 127.0.0.1:54213 [302]: POST /index.php?controller=chamthi&action=saveScore
+[Sun Dec  6 12:48:56 2026] 127.0.0.1:54213 Closing
+[Sun Dec  6 12:48:56 2026] 127.0.0.1:54215 Accepted
+[Sun Dec  6 12:48:56 2026] 127.0.0.1:54215 [200]: GET /index.php?controller=chamthi&action=index
+[Sun Dec  6 12:48:56 2026] 127.0.0.1:54215 Closing
+[Sun Dec  6 12:48:56 2026] 127.0.0.1:54225 Accepted
+[Sun Dec  6 12:48:56 2026] 127.0.0.1:54225 [302]: POST /index.php?controller=auth&action=processLogin
+[Sun Dec  6 12:48:56 2026] 127.0.0.1:54225 Closing
+[Sun Dec  6 12:48:56 2026] 127.0.0.1:54227 Accepted
+[Sun Dec  6 12:48:56 2026] 127.0.0.1:54227 [200]: GET /index.php?controller=chamthi&action=index
+[Sun Dec  6 12:48:56 2026] 127.0.0.1:54227 Closing
+[Sun Dec  6 12:48:56 2026] 127.0.0.1:54229 Accepted
+[Sun Dec  6 12:48:56 2026] 127.0.0.1:54229 [302]: POST /index.php?controller=chamthi&action=saveScore
+[Sun Dec  6 12:48:56 2026] 127.0.0.1:54229 Closing
+[Sun Dec  6 12:48:56 2026] 127.0.0.1:54231 Accepted
+[Sun Dec  6 12:48:56 2026] 127.0.0.1:54231 [200]: GET /index.php?controller=chamthi&action=index
+[Sun Dec  6 12:48:56 2026] 127.0.0.1:54231 Closing
+[Sun Dec  6 12:48:56 2026] 127.0.0.1:54235 Accepted
+[Sun Dec  6 12:48:56 2026] 127.0.0.1:54235 [302]: POST /index.php?controller=chamthi&action=saveScore
+[Sun Dec  6 12:48:56 2026] 127.0.0.1:54235 Closing
+[Sun Dec  6 12:48:56 2026] 127.0.0.1:54237 Accepted
+[Sun Dec  6 12:48:56 2026] 127.0.0.1:54237 [200]: GET /index.php?controller=chamthi&action=index
+[Sun Dec  6 12:48:56 2026] 127.0.0.1:54237 Closing
+[Sun Dec  6 12:48:56 2026] 127.0.0.1:54241 Accepted
+[Sun Dec  6 12:48:56 2026] 127.0.0.1:54241 [302]: POST /index.php?controller=chamthi&action=saveScore
+[Sun Dec  6 12:48:56 2026] 127.0.0.1:54241 Closing
+[Sun Dec  6 12:48:56 2026] 127.0.0.1:54243 Accepted
+[Sun Dec  6 12:48:56 2026] 127.0.0.1:54243 [200]: GET /index.php?controller=chamthi&action=index
+[Sun Dec  6 12:48:56 2026] 127.0.0.1:54243 Closing
+[Sun Dec  6 12:48:57 2026] 127.0.0.1:54253 Accepted
+[Sun Dec  6 12:48:57 2026] 127.0.0.1:54253 [302]: POST /index.php?controller=auth&action=processLogin
+[Sun Dec  6 12:48:57 2026] 127.0.0.1:54253 Closing
+[Sun Dec  6 12:48:57 2026] 127.0.0.1:54255 Accepted
+[Sun Dec  6 12:48:57 2026] 127.0.0.1:54255 [200]: GET /index.php?controller=chamthi&action=index
+[Sun Dec  6 12:48:57 2026] 127.0.0.1:54255 Closing
+[Sun Dec  6 12:48:57 2026] 127.0.0.1:54259 Accepted
+[Sun Dec  6 12:48:57 2026] 127.0.0.1:54259 [302]: POST /index.php?controller=chamthi&action=saveScore
+[Sun Dec  6 12:48:57 2026] 127.0.0.1:54259 Closing
+[Sun Dec  6 12:48:57 2026] 127.0.0.1:54261 Accepted
+[Sun Dec  6 12:48:57 2026] 127.0.0.1:54261 [200]: GET /index.php?controller=chamthi&action=index
+[Sun Dec  6 12:48:57 2026] 127.0.0.1:54261 Closing
+[Sun Dec  6 12:48:57 2026] 127.0.0.1:54271 Accepted
+[Sun Dec  6 12:48:57 2026] 127.0.0.1:54271 [302]: POST /index.php?controller=auth&action=processLogin
+[Sun Dec  6 12:48:57 2026] 127.0.0.1:54271 Closing
+[Sun Dec  6 12:48:57 2026] 127.0.0.1:54273 Accepted
+[Sun Dec  6 12:48:57 2026] 127.0.0.1:54273 [200]: GET /index.php?controller=chamthi&action=index
+[Sun Dec  6 12:48:57 2026] 127.0.0.1:54273 Closing
+[Sun Dec  6 12:48:57 2026] 127.0.0.1:54275 Accepted
+[Sun Dec  6 12:48:57 2026] 127.0.0.1:54275 [302]: POST /index.php?controller=chamthi&action=saveScore
+[Sun Dec  6 12:48:57 2026] 127.0.0.1:54275 Closing
+[Sun Dec  6 12:48:57 2026] 127.0.0.1:54277 Accepted
+[Sun Dec  6 12:48:57 2026] 127.0.0.1:54277 [200]: GET /index.php?controller=chamthi&action=index
+[Sun Dec  6 12:48:57 2026] 127.0.0.1:54277 Closing
+[Sun Dec  6 12:48:57 2026] 127.0.0.1:54281 Accepted
+[Sun Dec  6 12:48:57 2026] 127.0.0.1:54281 [302]: POST /index.php?controller=chamthi&action=saveScore
+[Sun Dec  6 12:48:57 2026] 127.0.0.1:54281 Closing
+[Sun Dec  6 12:48:57 2026] 127.0.0.1:54283 Accepted
+[Sun Dec  6 12:48:57 2026] 127.0.0.1:54283 [200]: GET /index.php?controller=chamthi&action=index
+[Sun Dec  6 12:48:57 2026] 127.0.0.1:54283 Closing
+[Sun Dec  6 12:48:58 2026] 127.0.0.1:54287 Accepted
+[Sun Dec  6 12:48:58 2026] 127.0.0.1:54287 [302]: POST /index.php?controller=chamthi&action=saveScore
+[Sun Dec  6 12:48:58 2026] 127.0.0.1:54287 Closing
+[Sun Dec  6 12:48:58 2026] 127.0.0.1:54289 Accepted
+[Sun Dec  6 12:48:58 2026] 127.0.0.1:54289 [200]: GET /index.php?controller=chamthi&action=index
+[Sun Dec  6 12:48:58 2026] 127.0.0.1:54289 Closing
+[Sun Dec  6 12:48:58 2026] 127.0.0.1:54301 Accepted
+[Sun Dec  6 12:48:58 2026] 127.0.0.1:54301 [302]: POST /index.php?controller=auth&action=processLogin
+[Sun Dec  6 12:48:58 2026] 127.0.0.1:54301 Closing
+[Sun Dec  6 12:48:58 2026] 127.0.0.1:54303 Accepted
+[Sun Dec  6 12:48:58 2026] 127.0.0.1:54303 [200]: GET /index.php?controller=thisinh&action=index
+[Sun Dec  6 12:48:58 2026] 127.0.0.1:54303 Closing
+[Sun Dec  6 12:48:58 2026] 127.0.0.1:54307 Accepted
+[Sun Dec  6 12:48:58 2026] 127.0.0.1:54307 [302]: POST /index.php?controller=chamthi&action=saveScore
+[Sun Dec  6 12:48:58 2026] 127.0.0.1:54307 Closing
+[Sun Dec  6 12:48:58 2026] 127.0.0.1:54308 Accepted
+[Sun Dec  6 12:48:58 2026] 127.0.0.1:54308 [302]: GET /index.php?controller=auth&action=login
+[Sun Dec  6 12:48:58 2026] 127.0.0.1:54308 Closing
+[Sun Dec  6 12:48:58 2026] 127.0.0.1:54309 Accepted
+[Sun Dec  6 12:48:58 2026] 127.0.0.1:54309 [200]: GET /index.php?controller=thisinh&action=index
+[Sun Dec  6 12:48:58 2026] 127.0.0.1:54309 Closing
+[Sun Dec  6 12:48:59 2026] 127.0.0.1:54319 Accepted
+[Sun Dec  6 12:48:59 2026] 127.0.0.1:54319 [302]: POST /index.php?controller=auth&action=processLogin
+[Sun Dec  6 12:48:59 2026] 127.0.0.1:54319 Closing
+[Sun Dec  6 12:48:59 2026] 127.0.0.1:54321 Accepted
+[Sun Dec  6 12:48:59 2026] 127.0.0.1:54321 [200]: GET /index.php?controller=sogddt&action=index
+[Sun Dec  6 12:48:59 2026] 127.0.0.1:54321 Closing
+[Sun Dec  6 12:48:59 2026] 127.0.0.1:54323 Accepted
+[Sun Dec  6 12:48:59 2026] 127.0.0.1:54323 [200]: GET /index.php?controller=sogddt&action=councils
+[Sun Dec  6 12:48:59 2026] 127.0.0.1:54323 Closing
+[Sun Dec  6 12:48:59 2026] 127.0.0.1:54325 Accepted
+[Sun Dec  6 12:48:59 2026] 127.0.0.1:54325 [404]: POST /index.php?controller=sogddt&action=createCouncil
+[Sun Dec  6 12:48:59 2026] 127.0.0.1:54325 Closing
+[Sun Dec  6 12:48:59 2026] 127.0.0.1:54335 Accepted
+[Sun Dec  6 12:48:59 2026] 127.0.0.1:54335 [302]: POST /index.php?controller=auth&action=processLogin
+[Sun Dec  6 12:48:59 2026] 127.0.0.1:54335 Closing
+[Sun Dec  6 12:48:59 2026] 127.0.0.1:54337 Accepted
+[Sun Dec  6 12:48:59 2026] 127.0.0.1:54337 [200]: GET /index.php?controller=sogddt&action=index
+[Sun Dec  6 12:48:59 2026] 127.0.0.1:54337 Closing
+[Sun Dec  6 12:48:59 2026] 127.0.0.1:54341 Accepted
+[Sun Dec  6 12:48:59 2026] 127.0.0.1:54341 [200]: GET /index.php?controller=sogddt&action=councils
+[Sun Dec  6 12:48:59 2026] 127.0.0.1:54341 Closing
+[Sun Dec  6 12:48:59 2026] 127.0.0.1:54343 Accepted
+[Sun Dec  6 12:48:59 2026] 127.0.0.1:54343 [404]: POST /index.php?controller=sogddt&action=createCouncil
+[Sun Dec  6 12:48:59 2026] 127.0.0.1:54343 Closing
+[Sun Dec  6 12:49:00 2026] 127.0.0.1:54353 Accepted
+[Sun Dec  6 12:49:00 2026] 127.0.0.1:54353 [302]: POST /index.php?controller=auth&action=processLogin
+[Sun Dec  6 12:49:00 2026] 127.0.0.1:54353 Closing
+[Sun Dec  6 12:49:00 2026] 127.0.0.1:54355 Accepted
+[Sun Dec  6 12:49:00 2026] 127.0.0.1:54355 [200]: GET /index.php?controller=sogddt&action=index
+[Sun Dec  6 12:49:00 2026] 127.0.0.1:54355 Closing
+[Sun Dec  6 12:49:00 2026] 127.0.0.1:54359 Accepted
+[Sun Dec  6 12:49:00 2026] 127.0.0.1:54359 [200]: GET /index.php?controller=sogddt&action=councils
+[Sun Dec  6 12:49:00 2026] 127.0.0.1:54359 Closing
+[Sun Dec  6 12:49:00 2026] 127.0.0.1:54361 Accepted
+[Sun Dec  6 12:49:00 2026] 127.0.0.1:54361 [404]: POST /index.php?controller=sogddt&action=createCouncil
+[Sun Dec  6 12:49:00 2026] 127.0.0.1:54361 Closing
+[Sun Dec  6 12:49:00 2026] 127.0.0.1:54371 Accepted
+[Sun Dec  6 12:49:00 2026] 127.0.0.1:54371 [302]: POST /index.php?controller=auth&action=processLogin
+[Sun Dec  6 12:49:00 2026] 127.0.0.1:54371 Closing
+[Sun Dec  6 12:49:00 2026] 127.0.0.1:54373 Accepted
+[Sun Dec  6 12:49:01 2026] 127.0.0.1:54373 [200]: GET /index.php?controller=thcs&action=index
+[Sun Dec  6 12:49:01 2026] 127.0.0.1:54373 Closing
+[Sun Dec  6 12:49:01 2026] 127.0.0.1:54377 Accepted
+[Sun Dec  6 12:49:01 2026] 127.0.0.1:54377 [404]: POST /index.php?controller=sogddt&action=createCouncil
+[Sun Dec  6 12:49:01 2026] 127.0.0.1:54377 Closing
+[Sun Dec  6 12:49:01 2026] 127.0.0.1:54387 Accepted
+[Sun Dec  6 12:49:01 2026] 127.0.0.1:54387 [302]: POST /index.php?controller=auth&action=processLogin
+[Sun Dec  6 12:49:01 2026] 127.0.0.1:54387 Closing
+[Sun Dec  6 12:49:01 2026] 127.0.0.1:54389 Accepted
+[Sun Dec  6 12:49:01 2026] 127.0.0.1:54389 [200]: GET /index.php?controller=coithi&action=index
+[Sun Dec  6 12:49:01 2026] 127.0.0.1:54389 Closing
+[Sun Dec  6 12:49:01 2026] 127.0.0.1:54391 Accepted
+[Sun Dec  6 12:49:01 2026] 127.0.0.1:54391 [302]: POST /index.php?controller=coithi&action=assign
+[Sun Dec  6 12:49:01 2026] 127.0.0.1:54391 Closing
+[Sun Dec  6 12:49:01 2026] 127.0.0.1:54393 Accepted
+[Sun Dec  6 12:49:01 2026] 127.0.0.1:54393 [200]: GET /index.php?controller=coithi&action=index
+[Sun Dec  6 12:49:01 2026] 127.0.0.1:54393 Closing
+[Sun Dec  6 12:49:02 2026] 127.0.0.1:54403 Accepted
+[Sun Dec  6 12:49:02 2026] 127.0.0.1:54403 [302]: POST /index.php?controller=auth&action=processLogin
+[Sun Dec  6 12:49:02 2026] 127.0.0.1:54403 Closing
+[Sun Dec  6 12:49:02 2026] 127.0.0.1:54405 Accepted
+[Sun Dec  6 12:49:02 2026] 127.0.0.1:54405 [200]: GET /index.php?controller=coithi&action=index
+[Sun Dec  6 12:49:02 2026] 127.0.0.1:54405 Closing
+[Sun Dec  6 12:49:02 2026] 127.0.0.1:54409 Accepted
+[Sun Dec  6 12:49:02 2026] 127.0.0.1:54409 [302]: POST /index.php?controller=coithi&action=assign
+[Sun Dec  6 12:49:02 2026] 127.0.0.1:54409 Closing
+[Sun Dec  6 12:49:02 2026] 127.0.0.1:54411 Accepted
+[Sun Dec  6 12:49:02 2026] 127.0.0.1:54411 [200]: GET /index.php?controller=coithi&action=index
+[Sun Dec  6 12:49:02 2026] 127.0.0.1:54411 Closing
+[Sun Dec  6 12:49:02 2026] 127.0.0.1:54421 Accepted
+[Sun Dec  6 12:49:02 2026] 127.0.0.1:54421 [200]: GET /index.php?controller=auth&action=login
+[Sun Dec  6 12:49:02 2026] 127.0.0.1:54421 Closing
+[Sun Dec  6 12:49:02 2026] 127.0.0.1:54423 Accepted
+[Sun Dec  6 12:49:02 2026] 127.0.0.1:54423 [302]: POST /index.php?controller=auth&action=processLogin
+[Sun Dec  6 12:49:02 2026] 127.0.0.1:54423 Closing
+[Sun Dec  6 12:49:02 2026] 127.0.0.1:54425 Accepted
+[Sun Dec  6 12:49:02 2026] 127.0.0.1:54425 [200]: GET /index.php?controller=admin&action=index
+[Sun Dec  6 12:49:02 2026] 127.0.0.1:54425 Closing
+[Sun Dec  6 12:49:02 2026] 127.0.0.1:54427 Accepted
+[Sun Dec  6 12:49:02 2026] 127.0.0.1:54427 [200]: GET /index.php?controller=admin&action=index
+[Sun Dec  6 12:49:02 2026] 127.0.0.1:54427 Closing
+[Sun Dec  6 12:49:03 2026] 127.0.0.1:54435 Accepted
+[Sun Dec  6 12:49:03 2026] 127.0.0.1:54435 [302]: POST /index.php?controller=auth&action=processLogin
+[Sun Dec  6 12:49:03 2026] 127.0.0.1:54435 Closing
+[Sun Dec  6 12:49:03 2026] 127.0.0.1:54437 Accepted
+[Sun Dec  6 12:49:03 2026] 127.0.0.1:54437 [200]: GET /index.php?controller=auth&action=login
+[Sun Dec  6 12:49:03 2026] 127.0.0.1:54437 Closing
+[Sun Dec  6 12:49:03 2026] 127.0.0.1:54439 Accepted
+[Sun Dec  6 12:49:03 2026] 127.0.0.1:54439 [302]: GET /index.php?controller=admin&action=index
+[Sun Dec  6 12:49:03 2026] 127.0.0.1:54439 Closing
+[Sun Dec  6 12:49:03 2026] 127.0.0.1:54440 Accepted
+[Sun Dec  6 12:49:03 2026] 127.0.0.1:54440 [200]: GET /index.php?controller=auth&action=login
+[Sun Dec  6 12:49:03 2026] 127.0.0.1:54440 Closing
+[Sun Dec  6 12:49:03 2026] 127.0.0.1:54442 Accepted
+[Sun Dec  6 12:49:03 2026] 127.0.0.1:54442 [302]: POST /index.php?controller=auth&action=processLogin
+[Sun Dec  6 12:49:03 2026] 127.0.0.1:54442 Closing
+[Sun Dec  6 12:49:03 2026] 127.0.0.1:54444 Accepted
+[Sun Dec  6 12:49:03 2026] 127.0.0.1:54444 [200]: GET /index.php?controller=auth&action=login
+[Sun Dec  6 12:49:03 2026] 127.0.0.1:54444 Closing
+[Sun Dec  6 12:49:03 2026] 127.0.0.1:54446 Accepted
+[Sun Dec  6 12:49:03 2026] 127.0.0.1:54446 [302]: GET /index.php?controller=admin&action=index
+[Sun Dec  6 12:49:03 2026] 127.0.0.1:54446 Closing
+[Sun Dec  6 12:49:03 2026] 127.0.0.1:54447 Accepted
+[Sun Dec  6 12:49:03 2026] 127.0.0.1:54447 [200]: GET /index.php?controller=auth&action=login
+[Sun Dec  6 12:49:03 2026] 127.0.0.1:54447 Closing
+[Sun Dec  6 12:49:03 2026] 127.0.0.1:54455 Accepted
+[Sun Dec  6 12:49:03 2026] 127.0.0.1:54455 [302]: POST /index.php?controller=auth&action=processLogin
+[Sun Dec  6 12:49:03 2026] 127.0.0.1:54455 Closing
+[Sun Dec  6 12:49:03 2026] 127.0.0.1:54457 Accepted
+[Sun Dec  6 12:49:03 2026] 127.0.0.1:54457 [200]: GET /index.php?controller=auth&action=login
+[Sun Dec  6 12:49:03 2026] 127.0.0.1:54457 Closing
+[Sun Dec  6 12:49:03 2026] 127.0.0.1:54459 Accepted
+[Sun Dec  6 12:49:03 2026] 127.0.0.1:54459 [302]: GET /index.php?controller=auth&action=quickLogin&user=admin_system
+[Sun Dec  6 12:49:03 2026] 127.0.0.1:54459 Closing
+[Sun Dec  6 12:49:03 2026] 127.0.0.1:54462 Accepted
+[Sun Dec  6 12:49:03 2026] 127.0.0.1:54462 [200]: GET /index.php?controller=auth&action=login
+[Sun Dec  6 12:49:03 2026] 127.0.0.1:54462 Closing
+[Sun Dec  6 12:49:03 2026] 127.0.0.1:54464 Accepted
+[Sun Dec  6 12:49:03 2026] 127.0.0.1:54464 [302]: POST /index.php?controller=auth&action=processLogin
+[Sun Dec  6 12:49:03 2026] 127.0.0.1:54464 Closing
+[Sun Dec  6 12:49:03 2026] 127.0.0.1:54466 Accepted
+[Sun Dec  6 12:49:03 2026] 127.0.0.1:54466 [200]: GET /index.php?controller=admin&action=index
+[Sun Dec  6 12:49:03 2026] 127.0.0.1:54466 Closing
+[Sun Dec  6 12:49:04 2026] 127.0.0.1:54474 Accepted
+[Sun Dec  6 12:49:04 2026] 127.0.0.1:54474 [302]: POST /index.php?controller=auth&action=processLogin
+[Sun Dec  6 12:49:04 2026] 127.0.0.1:54474 Closing
+[Sun Dec  6 12:49:04 2026] 127.0.0.1:54476 Accepted
+[Sun Dec  6 12:49:04 2026] 127.0.0.1:54476 [200]: GET /index.php?controller=auth&action=login
+[Sun Dec  6 12:49:04 2026] 127.0.0.1:54476 Closing
+[Sun Dec  6 12:49:04 2026] 127.0.0.1:54484 Accepted
+[Sun Dec  6 12:49:04 2026] 127.0.0.1:54484 [302]: POST /index.php?controller=auth&action=processLogin
+[Sun Dec  6 12:49:04 2026] 127.0.0.1:54484 Closing
+[Sun Dec  6 12:49:04 2026] 127.0.0.1:54486 Accepted
+[Sun Dec  6 12:49:04 2026] 127.0.0.1:54486 [200]: GET /index.php?controller=auth&action=login
+[Sun Dec  6 12:49:04 2026] 127.0.0.1:54486 Closing
+[Sun Dec  6 12:49:04 2026] 127.0.0.1:54488 Accepted
+[Sun Dec  6 12:49:05 2026] 127.0.0.1:54488 [302]: POST /index.php?controller=auth&action=processLogin
+[Sun Dec  6 12:49:05 2026] 127.0.0.1:54488 Closing
+[Sun Dec  6 12:49:05 2026] 127.0.0.1:54490 Accepted
+[Sun Dec  6 12:49:05 2026] 127.0.0.1:54490 [200]: GET /index.php?controller=admin&action=index
+[Sun Dec  6 12:49:05 2026] 127.0.0.1:54490 Closing
+[Sun Dec  6 12:49:05 2026] 127.0.0.1:54502 Accepted
+[Sun Dec  6 12:49:05 2026] 127.0.0.1:54502 [302]: POST /index.php?controller=auth&action=processLogin
+[Sun Dec  6 12:49:05 2026] 127.0.0.1:54502 Closing
+[Sun Dec  6 12:49:05 2026] 127.0.0.1:54504 Accepted
+[Sun Dec  6 12:49:05 2026] 127.0.0.1:54504 [200]: GET /index.php?controller=thcs&action=index
+[Sun Dec  6 12:49:05 2026] 127.0.0.1:54504 Closing
+[Sun Dec  6 12:49:05 2026] 127.0.0.1:54506 Accepted
+[Sun Dec  6 12:49:05 2026] 127.0.0.1:54506 [302]: POST /index.php?controller=thcs&action=createCandidate
+[Sun Dec  6 12:49:05 2026] 127.0.0.1:54506 Closing
+[Sun Dec  6 12:49:05 2026] 127.0.0.1:54508 Accepted
+[Sun Dec  6 12:49:05 2026] 127.0.0.1:54508 [200]: GET /index.php?controller=thcs&action=index
+[Sun Dec  6 12:49:05 2026] 127.0.0.1:54508 Closing
+[Sun Dec  6 12:49:06 2026] 127.0.0.1:54518 Accepted
+[Sun Dec  6 12:49:06 2026] 127.0.0.1:54518 [302]: POST /index.php?controller=auth&action=processLogin
+[Sun Dec  6 12:49:06 2026] 127.0.0.1:54518 Closing
+[Sun Dec  6 12:49:06 2026] 127.0.0.1:54520 Accepted
+[Sun Dec  6 12:49:06 2026] 127.0.0.1:54520 [200]: GET /index.php?controller=thcs&action=index
+[Sun Dec  6 12:49:06 2026] 127.0.0.1:54520 Closing
+[Sun Dec  6 12:49:06 2026] 127.0.0.1:54529 Accepted
+[Sun Dec  6 12:49:06 2026] 127.0.0.1:54529 [302]: POST /index.php?controller=thcs&action=createCandidate
+[Sun Dec  6 12:49:06 2026] 127.0.0.1:54529 Closing
+[Sun Dec  6 12:49:06 2026] 127.0.0.1:54531 Accepted
+[Sun Dec  6 12:49:06 2026] 127.0.0.1:54531 [200]: GET /index.php?controller=thcs&action=index
+[Sun Dec  6 12:49:06 2026] 127.0.0.1:54531 Closing
+[Sun Dec  6 12:49:07 2026] 127.0.0.1:54556 Accepted
+[Sun Dec  6 12:49:07 2026] 127.0.0.1:54556 [302]: POST /index.php?controller=auth&action=processLogin
+[Sun Dec  6 12:49:07 2026] 127.0.0.1:54556 Closing
+[Sun Dec  6 12:49:07 2026] 127.0.0.1:54563 Accepted
+[Sun Dec  6 12:49:07 2026] 127.0.0.1:54563 [200]: GET /index.php?controller=thcs&action=index
+[Sun Dec  6 12:49:07 2026] 127.0.0.1:54563 Closing
+[Sun Dec  6 12:49:07 2026] 127.0.0.1:54565 Accepted
+[Sun Dec  6 12:49:07 2026] 127.0.0.1:54565 [302]: POST /index.php?controller=thcs&action=editCandidate
+[Sun Dec  6 12:49:07 2026] 127.0.0.1:54565 Closing
+[Sun Dec  6 12:49:07 2026] 127.0.0.1:54567 Accepted
+[Sun Dec  6 12:49:07 2026] 127.0.0.1:54567 [200]: GET /index.php?controller=thcs&action=index
+[Sun Dec  6 12:49:07 2026] 127.0.0.1:54567 Closing
+[Sun Dec  6 12:49:07 2026] 127.0.0.1:54587 Accepted
+[Sun Dec  6 12:49:07 2026] 127.0.0.1:54587 [302]: POST /index.php?controller=auth&action=processLogin
+[Sun Dec  6 12:49:07 2026] 127.0.0.1:54587 Closing
+[Sun Dec  6 12:49:07 2026] 127.0.0.1:54589 Accepted
+[Sun Dec  6 12:49:07 2026] 127.0.0.1:54589 [200]: GET /index.php?controller=thisinh&action=index
+[Sun Dec  6 12:49:07 2026] 127.0.0.1:54589 Closing
+[Sun Dec  6 12:49:07 2026] 127.0.0.1:54599 Accepted
+[Sun Dec  6 12:49:07 2026] 127.0.0.1:54599 [302]: POST /index.php?controller=thcs&action=editCandidate
+[Sun Dec  6 12:49:07 2026] 127.0.0.1:54599 Closing
+[Sun Dec  6 12:49:07 2026] 127.0.0.1:54600 Accepted
+[Sun Dec  6 12:49:07 2026] 127.0.0.1:54600 [302]: GET /index.php?controller=auth&action=login
+[Sun Dec  6 12:49:07 2026] 127.0.0.1:54600 Closing
+[Sun Dec  6 12:49:07 2026] 127.0.0.1:54601 Accepted
+[Sun Dec  6 12:49:07 2026] 127.0.0.1:54601 [200]: GET /index.php?controller=thisinh&action=index
+[Sun Dec  6 12:49:07 2026] 127.0.0.1:54601 Closing
+[Sun Dec  6 12:49:08 2026] 127.0.0.1:54630 Accepted
+[Sun Dec  6 12:49:08 2026] 127.0.0.1:54630 [302]: POST /index.php?controller=auth&action=processLogin
+[Sun Dec  6 12:49:08 2026] 127.0.0.1:54630 Closing
+[Sun Dec  6 12:49:08 2026] 127.0.0.1:54633 Accepted
+[Sun Dec  6 12:49:08 2026] 127.0.0.1:54633 [200]: GET /index.php?controller=chamthi&action=index
+[Sun Dec  6 12:49:08 2026] 127.0.0.1:54633 Closing
+[Sun Dec  6 12:49:08 2026] 127.0.0.1:54637 Accepted
+[Sun Dec  6 12:49:08 2026] 127.0.0.1:54637 [302]: GET /index.php?controller=chamthi&action=lockSubject&subject=TOAN
+[Sun Dec  6 12:49:08 2026] 127.0.0.1:54637 Closing
+[Sun Dec  6 12:49:08 2026] 127.0.0.1:54639 Accepted
+[Sun Dec  6 12:49:08 2026] 127.0.0.1:54639 [200]: GET /index.php?controller=chamthi&action=index
+[Sun Dec  6 12:49:08 2026] 127.0.0.1:54639 Closing
+[Sun Dec  6 12:49:09 2026] 127.0.0.1:54661 Accepted
+[Sun Dec  6 12:49:09 2026] 127.0.0.1:54661 [302]: POST /index.php?controller=auth&action=processLogin
+[Sun Dec  6 12:49:09 2026] 127.0.0.1:54661 Closing
+[Sun Dec  6 12:49:09 2026] 127.0.0.1:54667 Accepted
+[Sun Dec  6 12:49:09 2026] 127.0.0.1:54667 [200]: GET /index.php?controller=chamthi&action=index
+[Sun Dec  6 12:49:09 2026] 127.0.0.1:54667 Closing
+[Sun Dec  6 12:49:09 2026] 127.0.0.1:54673 Accepted
+[Sun Dec  6 12:49:09 2026] 127.0.0.1:54673 [302]: GET /index.php?controller=chamthi&action=lockSubject&subject=TOAN
+[Sun Dec  6 12:49:09 2026] 127.0.0.1:54673 Closing
+[Sun Dec  6 12:49:09 2026] 127.0.0.1:54675 Accepted
+[Sun Dec  6 12:49:09 2026] 127.0.0.1:54675 [200]: GET /index.php?controller=chamthi&action=index
+[Sun Dec  6 12:49:09 2026] 127.0.0.1:54675 Closing
+[Sun Dec  6 12:49:09 2026] 127.0.0.1:54727 Accepted
+[Sun Dec  6 12:49:09 2026] 127.0.0.1:54727 [302]: POST /index.php?controller=auth&action=processLogin
+[Sun Dec  6 12:49:09 2026] 127.0.0.1:54727 Closing
+[Sun Dec  6 12:49:09 2026] 127.0.0.1:54732 Accepted
+[Sun Dec  6 12:49:09 2026] 127.0.0.1:54732 [200]: GET /index.php?controller=chamthi&action=index
+[Sun Dec  6 12:49:09 2026] 127.0.0.1:54732 Closing
+[Sun Dec  6 12:49:09 2026] 127.0.0.1:54734 Accepted
+[Sun Dec  6 12:49:09 2026] 127.0.0.1:54734 [302]: GET /index.php?controller=chamthi&action=lockSubject&subject=EMPTY
+[Sun Dec  6 12:49:09 2026] 127.0.0.1:54734 Closing
+[Sun Dec  6 12:49:09 2026] 127.0.0.1:54736 Accepted
+[Sun Dec  6 12:49:09 2026] 127.0.0.1:54736 [200]: GET /index.php?controller=chamthi&action=index
+[Sun Dec  6 12:49:09 2026] 127.0.0.1:54736 Closing
+[Sun Dec  6 12:49:10 2026] 127.0.0.1:54759 Accepted
+[Sun Dec  6 12:49:10 2026] 127.0.0.1:54759 [302]: POST /index.php?controller=auth&action=processLogin
+[Sun Dec  6 12:49:10 2026] 127.0.0.1:54759 Closing
+[Sun Dec  6 12:49:10 2026] 127.0.0.1:54770 Accepted
+[Sun Dec  6 12:49:10 2026] 127.0.0.1:54770 [200]: GET /index.php?controller=chamthi&action=index
+[Sun Dec  6 12:49:10 2026] 127.0.0.1:54770 Closing
+[Sun Dec  6 12:49:10 2026] 127.0.0.1:54774 Accepted
+[Sun Dec  6 12:49:10 2026] 127.0.0.1:54774 [302]: GET /index.php?controller=chamthi&action=lockSubject&subject=TOAN
+[Sun Dec  6 12:49:10 2026] 127.0.0.1:54774 Closing
+[Sun Dec  6 12:49:10 2026] 127.0.0.1:54776 Accepted
+[Sun Dec  6 12:49:10 2026] 127.0.0.1:54776 [200]: GET /index.php?controller=chamthi&action=index
+[Sun Dec  6 12:49:10 2026] 127.0.0.1:54776 Closing
+[Sun Dec  6 12:49:10 2026] 127.0.0.1:54803 Accepted
+[Sun Dec  6 12:49:10 2026] 127.0.0.1:54803 [302]: POST /index.php?controller=chamthi&action=saveScore
+[Sun Dec  6 12:49:10 2026] 127.0.0.1:54803 Closing
+[Sun Dec  6 12:49:10 2026] 127.0.0.1:54806 Accepted
+[Sun Dec  6 12:49:10 2026] 127.0.0.1:54806 [200]: GET /index.php?controller=chamthi&action=index
+[Sun Dec  6 12:49:10 2026] 127.0.0.1:54806 Closing
+[Sun Dec  6 12:49:11 2026] 127.0.0.1:54835 Accepted
+[Sun Dec  6 12:49:11 2026] 127.0.0.1:54835 [302]: POST /index.php?controller=auth&action=processLogin
+[Sun Dec  6 12:49:11 2026] 127.0.0.1:54835 Closing
+[Sun Dec  6 12:49:11 2026] 127.0.0.1:54845 Accepted
+[Sun Dec  6 12:49:11 2026] 127.0.0.1:54845 [200]: GET /index.php?controller=chamthi&action=index
+[Sun Dec  6 12:49:11 2026] 127.0.0.1:54845 Closing
+[Sun Dec  6 12:49:11 2026] 127.0.0.1:54865 Accepted
+[Sun Dec  6 12:49:11 2026] 127.0.0.1:54865 [302]: GET /index.php?controller=chamthi&action=lockSubject&subject=TOAN
+[Sun Dec  6 12:49:11 2026] 127.0.0.1:54865 Closing
+[Sun Dec  6 12:49:11 2026] 127.0.0.1:54867 Accepted
+[Sun Dec  6 12:49:11 2026] 127.0.0.1:54867 [200]: GET /index.php?controller=chamthi&action=index
+[Sun Dec  6 12:49:11 2026] 127.0.0.1:54867 Closing
+[Sun Dec  6 12:49:12 2026] 127.0.0.1:54911 Accepted
+[Sun Dec  6 12:49:12 2026] 127.0.0.1:54911 [302]: POST /index.php?controller=auth&action=processLogin
+[Sun Dec  6 12:49:12 2026] 127.0.0.1:54911 Closing
+[Sun Dec  6 12:49:12 2026] 127.0.0.1:54917 Accepted
+[Sun Dec  6 12:49:12 2026] 127.0.0.1:54917 [200]: GET /index.php?controller=sogddt&action=index
+[Sun Dec  6 12:49:12 2026] 127.0.0.1:54917 Closing
+[Sun Dec  6 12:49:12 2026] 127.0.0.1:54919 Accepted
+[Sun Dec  6 12:49:12 2026] 127.0.0.1:54919 [302]: GET /index.php?controller=sogddt&action=runAdmission
+[Sun Dec  6 12:49:12 2026] 127.0.0.1:54919 Closing
+[Sun Dec  6 12:49:12 2026] 127.0.0.1:54923 Accepted
+[Sun Dec  6 12:49:12 2026] 127.0.0.1:54923 [200]: GET /index.php?controller=sogddt&action=admission
+[Sun Dec  6 12:49:12 2026] 127.0.0.1:54923 Closing
+[Sun Dec  6 12:49:12 2026] 127.0.0.1:54955 Accepted
+[Sun Dec  6 12:49:12 2026] 127.0.0.1:54955 [302]: POST /index.php?controller=auth&action=processLogin
+[Sun Dec  6 12:49:12 2026] 127.0.0.1:54955 Closing
+[Sun Dec  6 12:49:12 2026] 127.0.0.1:54965 Accepted
+[Sun Dec  6 12:49:12 2026] 127.0.0.1:54965 [200]: GET /index.php?controller=thcs&action=index
+[Sun Dec  6 12:49:12 2026] 127.0.0.1:54965 Closing
+[Sun Dec  6 12:49:12 2026] 127.0.0.1:54975 Accepted
+[Sun Dec  6 12:49:12 2026] 127.0.0.1:54975 [302]: GET /index.php?controller=sogddt&action=runAdmission
+[Sun Dec  6 12:49:12 2026] 127.0.0.1:54975 Closing
+[Sun Dec  6 12:49:12 2026] 127.0.0.1:54976 Accepted
+[Sun Dec  6 12:49:12 2026] 127.0.0.1:54976 [302]: GET /index.php?controller=auth&action=login
+[Sun Dec  6 12:49:12 2026] 127.0.0.1:54976 Closing
+[Sun Dec  6 12:49:12 2026] 127.0.0.1:54977 Accepted
+[Sun Dec  6 12:49:12 2026] 127.0.0.1:54977 [200]: GET /index.php?controller=thcs&action=index
+[Sun Dec  6 12:49:12 2026] 127.0.0.1:54977 Closing
+[Sun Dec  6 12:49:13 2026] 127.0.0.1:55007 Accepted
+[Sun Dec  6 12:49:13 2026] 127.0.0.1:55007 [302]: POST /index.php?controller=auth&action=processLogin
+[Sun Dec  6 12:49:13 2026] 127.0.0.1:55007 Closing
+[Sun Dec  6 12:49:13 2026] 127.0.0.1:55011 Accepted
+[Sun Dec  6 12:49:13 2026] 127.0.0.1:55011 [200]: GET /index.php?controller=phuckhao&action=index
+[Sun Dec  6 12:49:13 2026] 127.0.0.1:55011 Closing
+[Sun Dec  6 12:49:13 2026] 127.0.0.1:55025 Accepted
+[Sun Dec  6 12:49:13 2026] 127.0.0.1:55025 [302]: POST /index.php?controller=phuckhao&action=updateAppeal
+[Sun Dec  6 12:49:13 2026] 127.0.0.1:55025 Closing
+[Sun Dec  6 12:49:13 2026] 127.0.0.1:55027 Accepted
+[Sun Dec  6 12:49:13 2026] 127.0.0.1:55027 [200]: GET /index.php?controller=phuckhao&action=index
+[Sun Dec  6 12:49:13 2026] 127.0.0.1:55027 Closing
+[Sun Dec  6 12:49:14 2026] 127.0.0.1:55063 Accepted
+[Sun Dec  6 12:49:14 2026] 127.0.0.1:55063 [302]: POST /index.php?controller=auth&action=processLogin
+[Sun Dec  6 12:49:14 2026] 127.0.0.1:55063 Closing
+[Sun Dec  6 12:49:14 2026] 127.0.0.1:55067 Accepted
+[Sun Dec  6 12:49:14 2026] 127.0.0.1:55067 [200]: GET /index.php?controller=phuckhao&action=index
+[Sun Dec  6 12:49:14 2026] 127.0.0.1:55067 Closing
+[Sun Dec  6 12:49:14 2026] 127.0.0.1:55073 Accepted
+[Sun Dec  6 12:49:14 2026] 127.0.0.1:55073 [302]: POST /index.php?controller=phuckhao&action=updateAppeal
+[Sun Dec  6 12:49:14 2026] 127.0.0.1:55073 Closing
+[Sun Dec  6 12:49:14 2026] 127.0.0.1:55075 Accepted
+[Sun Dec  6 12:49:14 2026] 127.0.0.1:55075 [200]: GET /index.php?controller=phuckhao&action=index
+[Sun Dec  6 12:49:14 2026] 127.0.0.1:55075 Closing
+[Sun Dec  6 12:49:14 2026] 127.0.0.1:55113 Accepted
+[Sun Dec  6 12:49:15 2026] 127.0.0.1:55113 [302]: POST /index.php?controller=auth&action=processLogin
+[Sun Dec  6 12:49:15 2026] 127.0.0.1:55113 Closing
+[Sun Dec  6 12:49:15 2026] 127.0.0.1:55124 Accepted
+[Sun Dec  6 12:49:15 2026] 127.0.0.1:55124 [200]: GET /index.php?controller=phuckhao&action=index
+[Sun Dec  6 12:49:15 2026] 127.0.0.1:55124 Closing
+[Sun Dec  6 12:49:15 2026] 127.0.0.1:55142 Accepted
+[Sun Dec  6 12:49:15 2026] 127.0.0.1:55142 [302]: POST /index.php?controller=phuckhao&action=updateAppeal
+[Sun Dec  6 12:49:15 2026] 127.0.0.1:55142 Closing
+[Sun Dec  6 12:49:15 2026] 127.0.0.1:55144 Accepted
+[Sun Dec  6 12:49:15 2026] 127.0.0.1:55144 [200]: GET /index.php?controller=phuckhao&action=index
+[Sun Dec  6 12:49:15 2026] 127.0.0.1:55144 Closing
+[Sun Dec  6 12:49:15 2026] 127.0.0.1:55166 Accepted
+[Sun Dec  6 12:49:15 2026] 127.0.0.1:55166 [302]: POST /index.php?controller=auth&action=processLogin
+[Sun Dec  6 12:49:15 2026] 127.0.0.1:55166 Closing
+[Sun Dec  6 12:49:15 2026] 127.0.0.1:55174 Accepted
+[Sun Dec  6 12:49:15 2026] 127.0.0.1:55174 [200]: GET /index.php?controller=thcs&action=index
+[Sun Dec  6 12:49:15 2026] 127.0.0.1:55174 Closing
+[Sun Dec  6 12:49:15 2026] 127.0.0.1:55184 Accepted
+[Sun Dec  6 12:49:15 2026] 127.0.0.1:55184 [302]: POST /index.php?controller=phuckhao&action=updateAppeal
+[Sun Dec  6 12:49:15 2026] 127.0.0.1:55184 Closing
+[Sun Dec  6 12:49:15 2026] 127.0.0.1:55185 Accepted
+[Sun Dec  6 12:49:15 2026] 127.0.0.1:55185 [302]: GET /index.php?controller=auth&action=login
+[Sun Dec  6 12:49:15 2026] 127.0.0.1:55185 Closing
+[Sun Dec  6 12:49:15 2026] 127.0.0.1:55186 Accepted
+[Sun Dec  6 12:49:15 2026] 127.0.0.1:55186 [200]: GET /index.php?controller=thcs&action=index
+[Sun Dec  6 12:49:15 2026] 127.0.0.1:55186 Closing

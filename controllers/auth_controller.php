@@ -36,7 +36,7 @@ class AuthController extends BaseController {
         }
 
         $username = trim($_POST['username'] ?? '');
-        $password = trim($_POST['password'] ?? '');
+        $password = $_POST['password'] ?? '';
 
         if (empty($username) || empty($password)) {
             $this->setFlash('danger', 'Vui lòng nhập tên đăng nhập và mật khẩu.');
@@ -49,6 +49,8 @@ class AuthController extends BaseController {
             $this->redirect('auth', 'login');
         }
 
+        session_regenerate_id(true);
+        unset($user['MatKhauBam']);
         $_SESSION['user'] = $user;
         NhatKy::log('DangNhap', $user['MaTaiKhoan'], 'TaiKhoan', $user['MaTaiKhoan'], null, 'Dang nhap thanh cong', 'Nguoi dung dang nhap');
 
@@ -78,6 +80,8 @@ class AuthController extends BaseController {
         // Tự động đăng nhập với mật khẩu mặc định 123
         $user = TaiKhoan::authenticate($username, '123');
         if ($user) {
+            session_regenerate_id(true);
+            unset($user['MatKhauBam']);
             $_SESSION['user'] = $user;
             $this->setFlash('success', 'Đã chuyển nhanh sang vai trò: ' . $user['VaiTro']);
             $role = $user['VaiTro'];

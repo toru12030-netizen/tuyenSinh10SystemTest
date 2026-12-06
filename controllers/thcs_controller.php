@@ -47,8 +47,8 @@ class ThcsController extends BaseController {
                 'SoBaoDanh' => $sbd,
                 'DangKyDuThi' => true,
                 'HinhThucDangKy' => 'DuThi',
-                'DiemUuTien' => floatval($_POST['priority_score'] ?? 0.0),
-                'DiemTrungBinhLop9' => floatval($_POST['gpa9'] ?? 8.0)
+                'DiemUuTien' => $_POST['priority_score'] ?? 0.0,
+                'DiemTrungBinhLop9' => $_POST['gpa9'] ?? 8.0
             ];
 
             if (ThiSinh::create($tsData, $hsData)) {
@@ -77,8 +77,8 @@ class ThcsController extends BaseController {
 
             $hsData = [
                 'LopHoc' => trim($_POST['class_name'] ?? '9A1'),
-                'DiemUuTien' => floatval($_POST['priority_score'] ?? 0.0),
-                'DiemTrungBinhLop9' => floatval($_POST['gpa9'] ?? 8.0)
+                'DiemUuTien' => $_POST['priority_score'] ?? 0.0,
+                'DiemTrungBinhLop9' => $_POST['gpa9'] ?? 8.0
             ];
 
             if (ThiSinh::update($id, $tsData, $hsData)) {

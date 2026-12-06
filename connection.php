@@ -9,9 +9,9 @@ class DB {
         if (!isset(self::$instance)) {
             try {
                 self::$instance = new PDO(
-                    'mysql:host=127.0.0.1;port=3306;dbname=tuyensinh10;charset=utf8mb4',
-                    'root',
-                    '',
+                    getenv('DB_DSN') ?: 'mysql:host=127.0.0.1;port=3306;dbname=tuyensinh10;charset=utf8mb4',
+                    getenv('DB_USER') ?: 'root',
+                    getenv('DB_PASSWORD') ?: '',
                     [
                         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
                         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,

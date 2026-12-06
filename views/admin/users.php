@@ -48,41 +48,44 @@
 </div>
 
 <!-- MODAL THÊM TÀI KHOẢN MỚI (ÁP DỤNG REGEX VALIDATION) -->
-<div id="modalAddUser" class="modal-overlay">
+<div id="modalAddUser" class="modal-overlay<?= !empty($oldUser) ? ' active' : '' ?>">
     <div class="modal-content">
         <div class="modal-header">
             <h4>Thêm Tài Khoản Người Dùng Mới</h4>
             <button class="modal-close" onclick="closeModal('modalAddUser')">&times;</button>
         </div>
+        <?php if (!empty($userError)): ?>
+        <div class="alert alert-danger"><?= htmlspecialchars($userError, ENT_QUOTES, 'UTF-8') ?></div>
+        <?php endif; ?>
         <form action="index.php?controller=admin&action=createUser" method="POST">
             <div class="form-group">
                 <label class="form-label">Tên đăng nhập (*)</label>
-                <input type="text" name="username" class="form-control" required data-validate="username" placeholder="Ví dụ: giaovien_toan">
+                <input type="text" name="username" class="form-control" required data-validate="username" placeholder="Ví dụ: giaovien_toan" value="<?= htmlspecialchars($oldUser['TenDangNhap'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
             </div>
             <div class="form-group">
                 <label class="form-label">Mật khẩu (*)</label>
-                <input type="password" name="password" class="form-control" value="123" required data-validate="password">
+                <input type="password" name="password" class="form-control" value="<?= empty($oldUser) ? '123' : '' ?>" required data-validate="password" autocomplete="new-password">
             </div>
             <div class="form-group">
                 <label class="form-label">Vai trò (Role) (*)</label>
                 <select name="role" class="form-control" required>
-                    <option value="Admin">Admin (Quản trị viên)</option>
-                    <option value="SoGDDT">SoGDDT (Cán bộ Sở GD&ĐT)</option>
-                    <option value="THCS">THCS (Trường THCS)</option>
-                    <option value="THPT">THPT (Trường THPT)</option>
-                    <option value="ThuKyCoiThi">ThuKyCoiThi (Hội đồng coi thi)</option>
-                    <option value="ThuKyChamThi">ThuKyChamThi (Hội đồng chấm thi)</option>
-                    <option value="ThuKyPhucKhao">ThuKyPhucKhao (Hội đồng phúc khảo)</option>
-                    <option value="ThiSinh">ThiSinh (Thí sinh / Phụ huynh)</option>
+                    <option value="Admin" <?= ($oldUser['VaiTro'] ?? 'Admin') === 'Admin' ? 'selected' : '' ?>>Admin (Quản trị viên)</option>
+                    <option value="SoGDDT" <?= ($oldUser['VaiTro'] ?? 'Admin') === 'SoGDDT' ? 'selected' : '' ?>>SoGDDT (Cán bộ Sở GD&ĐT)</option>
+                    <option value="THCS" <?= ($oldUser['VaiTro'] ?? 'Admin') === 'THCS' ? 'selected' : '' ?>>THCS (Trường THCS)</option>
+                    <option value="THPT" <?= ($oldUser['VaiTro'] ?? 'Admin') === 'THPT' ? 'selected' : '' ?>>THPT (Trường THPT)</option>
+                    <option value="ThuKyCoiThi" <?= ($oldUser['VaiTro'] ?? 'Admin') === 'ThuKyCoiThi' ? 'selected' : '' ?>>ThuKyCoiThi (Hội đồng coi thi)</option>
+                    <option value="ThuKyChamThi" <?= ($oldUser['VaiTro'] ?? 'Admin') === 'ThuKyChamThi' ? 'selected' : '' ?>>ThuKyChamThi (Hội đồng chấm thi)</option>
+                    <option value="ThuKyPhucKhao" <?= ($oldUser['VaiTro'] ?? 'Admin') === 'ThuKyPhucKhao' ? 'selected' : '' ?>>ThuKyPhucKhao (Hội đồng phúc khảo)</option>
+                    <option value="ThiSinh" <?= ($oldUser['VaiTro'] ?? 'Admin') === 'ThiSinh' ? 'selected' : '' ?>>ThiSinh (Thí sinh / Phụ huynh)</option>
                 </select>
             </div>
             <div class="form-group">
                 <label class="form-label">Email</label>
-                <input type="email" name="email" class="form-control" data-validate="email" placeholder="email@hcm.edu.vn">
+                <input type="email" name="email" class="form-control" data-validate="email" placeholder="email@hcm.edu.vn" value="<?= htmlspecialchars($oldUser['Email'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
             </div>
             <div class="form-group">
                 <label class="form-label">Số điện thoại</label>
-                <input type="text" name="phone" class="form-control" data-validate="phone" placeholder="0901234567">
+                <input type="text" name="phone" class="form-control" data-validate="phone" placeholder="0901234567" value="<?= htmlspecialchars($oldUser['Sdt'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-outline" onclick="closeModal('modalAddUser')">Hủy bỏ</button>

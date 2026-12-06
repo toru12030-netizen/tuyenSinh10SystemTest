@@ -1,0 +1,824 @@
+--- a/README.md
++++ b/README.md
+@@ -88,3 +88,25 @@
+ Bộ test PHP **tạo và nhập lại dữ liệu** trong database thử nghiệm có tên bắt đầu bằng `tuyensinh10_test_`; dữ liệu trong database đó sẽ bị thay thế mỗi lần chạy. Không đặt tên database vận hành theo tiền tố này. Bộ test không sửa database `tuyensinh10` đang dùng. Kiểm thử gồm render các trang của 8 vai trò, phân quyền cơ bản, đăng nhập, hồ sơ, trường/chỉ tiêu, điểm thi, phúc khảo, nguyện vọng, xét tuyển và nhập học. Bộ test JavaScript kiểm tra regex và gửi biểu mẫu có trường tùy chọn; chưa thay thế kiểm thử tương tác trên trình duyệt hoặc kiểm thử tải.
+ 
+ Bản vá dùng hash bcrypt hợp lệ cho tài khoản mẫu. Với database đã nhập bản SQL cũ, hash mẫu lỗi được chuyển sang bcrypt hợp lệ khi đăng nhập đúng mật khẩu mẫu; không cần nhập lại SQL và không đổi mật khẩu đã được đặt riêng.
++
++### Kiểm thử theo yêu cầu 7 lỗi và báo cáo Word
++
++```sh
++python3 tests/http_regression.py --label after
++node tests/browser_smoke.mjs
++python3 tests/build_test_report.py
++```
++
++Bộ HTTP gồm **34 kịch bản bổ sung** xây dựng từ yêu cầu, bao phủ 9 nhóm chức năng; không thay thế bộ 34 Test Case chính thức chưa được cung cấp. Các mã UC chưa có đặc tả được ghi rõ trong báo cáo. Bộ test gửi request đến PHP thật, kiểm tra Session, thông báo và dữ liệu MySQL trước/sau. Bộ Chrome chạy biểu mẫu và kiểm tra giao diện trên trình duyệt thật. Cần PHP XAMPP, MySQL, Python3, Node.js có WebSocket và Chrome; đặt `PHP_BIN`, `CHROME_BIN`, `DB_USER`, `DB_PASSWORD` nếu dùng đường dẫn/tài khoản khác mặc định.
++
++Kết quả, request/response và ảnh dữ liệu trước/sau nằm trong `reports/before/`, `reports/after/`; ảnh trình duyệt trong `reports/browser/`. File Word A4 ngang có đúng 8 cột: `reports/Bao_cao_Test_Case.docx`. Chi tiết nguyên nhân, thay đổi, giới hạn và cách demo: `reports/Bao_cao_thay_doi.txt`.
++
++Dùng `python3 tests/http_regression.py --label demo --case 9` để tạo và chạy riêng ca số 9 trong database `tuyensinh10_test_seven_demo`, hoặc chọn số 1–34 để demo lại từng ca. Mỗi lần chạy khởi tạo lại **database thử nghiệm riêng của label đã chọn**. Không chạy ứng dụng vận hành bằng các database có tiền tố test này.
++
++Để tái lập trước đợt sửa 7 lỗi, giải nén `reports/baseline-before-seven-fixes.zip` vào `/tmp/tuyensinh-before-seven-fixes`, sau đó chạy:
++
++```sh
++python3 tests/http_regression.py --root /tmp/tuyensinh-before-seven-fixes --label before
++```
++
++Bản trước sửa được kỳ vọng còn Fail; bộ test giữ nguyên điều kiện mong đợi cho cả hai phiên bản. Không cần thay đổi cấu trúc database hoặc nhập lại SQL lên dữ liệu đang sử dụng. Repository chưa có chức năng nhập điểm Excel hoặc quy tắc vắng thi; báo cáo nêu rõ phạm vi này.
+--- a/routes.php
++++ b/routes.php
+@@ -7,7 +7,7 @@
+     'pages' => ['home', 'error'],
+     'auth' => ['login', 'processLogin', 'logout', 'quickLogin'],
+     'admin' => ['index', 'users', 'createUser', 'deleteUser', 'schools', 'createSchool', 'deleteSchool', 'quotas', 'createQuota', 'logs'],
+-    'sogddt' => ['index', 'councils', 'phach', 'admission', 'runAdmission', 'publish', 'statistics'],
++    'sogddt' => ['index', 'councils', 'createCouncil', 'phach', 'admission', 'runAdmission', 'publish', 'statistics'],
+     'thcs' => ['index', 'createCandidate', 'editCandidate', 'deleteCandidate'],
+     'thpt' => ['index', 'results', 'supplementary', 'runSupplementary'],
+     'coithi' => ['index', 'assign', 'deleteAssign'],
+--- a/models/coi_thi.php
++++ b/models/coi_thi.php
+@@ -17,6 +17,55 @@
+                 LEFT JOIN DiemThi d ON h.MaDiemThi = d.MaDiemThi
+                 ORDER BY h.ThoiGianBatDau DESC";
+         return $db->query($sql)->fetchAll();
++    }
++
++    public static function createCouncil($data) {
++        $fail = fn($message) => ['success' => false, 'message' => $message];
++        $required = ['MaHoiDong', 'TenHoiDong', 'LoaiHoiDong', 'SoQuyetDinh', 'ThoiGianBatDau', 'ThoiGianKetThuc', 'MaDiemThi'];
++        foreach ($required as $field) {
++            if (!isset($data[$field]) || !is_string($data[$field]) || trim($data[$field]) === '') {
++                return $fail('Vui lòng nhập đầy đủ thông tin hội đồng thi.');
++            }
++        }
++        if (!preg_match('/^[A-Za-z0-9_-]{1,50}$/D', $data['MaHoiDong'])
++            || mb_strlen($data['TenHoiDong']) > 255 || mb_strlen($data['SoQuyetDinh']) > 100
++            || !in_array($data['LoaiHoiDong'], ['CoiThi', 'ChamThi', 'PhucKhao'], true)) {
++            return $fail('Thông tin hội đồng thi không hợp lệ.');
++        }
++        $dates = [];
++        foreach (['ThoiGianBatDau', 'ThoiGianKetThuc'] as $field) {
++            $value = str_replace('T', ' ', $data[$field]);
++            $format = strlen($value) === 16 ? 'Y-m-d H:i' : 'Y-m-d H:i:s';
++            $date = DateTime::createFromFormat('!' . $format, $value);
++            if (!$date || $date->format($format) !== $value) return $fail('Thời gian hội đồng thi không hợp lệ.');
++            $dates[$field] = $date->format('Y-m-d H:i:s');
++        }
++        if ($dates['ThoiGianKetThuc'] <= $dates['ThoiGianBatDau']) return $fail('Thời gian kết thúc phải sau thời gian bắt đầu.');
++        $db = DB::getInstance();
++        if (!$db) return $fail('Không thể kết nối cơ sở dữ liệu.');
++        try {
++            $db->beginTransaction();
++            // Khóa điểm thi để hai yêu cầu đồng thời không tạo cùng hội đồng.
++            $site = $db->prepare("SELECT MaDiemThi FROM DiemThi WHERE MaDiemThi = ? AND TrangThai = 'HoatDong' FOR UPDATE");
++            $site->execute([$data['MaDiemThi']]);
++            if (!$site->fetch()) { $db->rollBack(); return $fail('Điểm thi không tồn tại hoặc không hoạt động.'); }
++            $duplicate = $db->prepare('SELECT 1 FROM HoiDongThi WHERE MaHoiDong = :id
++                OR (LoaiHoiDong = :type AND MaDiemThi = :site AND SoQuyetDinh = :decision) LIMIT 1');
++            $duplicate->execute(['id' => $data['MaHoiDong'], 'type' => $data['LoaiHoiDong'],
++                'site' => $data['MaDiemThi'], 'decision' => $data['SoQuyetDinh']]);
++            if ($duplicate->fetchColumn()) { $db->rollBack(); return $fail('Hội đồng thi đã tồn tại.'); }
++            $stmt = $db->prepare("INSERT INTO HoiDongThi
++                (MaHoiDong, TenHoiDong, LoaiHoiDong, SoQuyetDinh, ThoiGianBatDau, ThoiGianKetThuc, MaDiemThi, TrangThai)
++                VALUES (:id, :name, :type, :decision, :start, :end, :site, 'ThanhLap')");
++            $stmt->execute(['id' => $data['MaHoiDong'], 'name' => $data['TenHoiDong'], 'type' => $data['LoaiHoiDong'],
++                'decision' => $data['SoQuyetDinh'], 'start' => $dates['ThoiGianBatDau'],
++                'end' => $dates['ThoiGianKetThuc'], 'site' => $data['MaDiemThi']]);
++            $db->commit();
++            return ['success' => true, 'message' => 'Thành lập hội đồng thi thành công.'];
++        } catch (PDOException $e) {
++            if ($db->inTransaction()) $db->rollBack();
++            return $fail($e->getCode() === '23000' ? 'Hội đồng thi đã tồn tại hoặc dữ liệu tham chiếu không hợp lệ.' : 'Không thể thành lập hội đồng thi. Vui lòng thử lại.');
++        }
+     }
+ 
+     public static function getAllRooms() {
+--- a/models/bai_thi.php
++++ b/models/bai_thi.php
+@@ -3,16 +3,49 @@
+  * MODEL: BÀI THI, PHÁCH & ĐIỂM SỐ (BaiThi, BiBaiThi, MonThi)
+  */
+ class BaiThi {
++    private static $lastError = '';
++
++    public static function getLastError() {
++        return self::$lastError;
++    }
++
++    public static function isValidScore($score) {
++        return is_numeric($score) && is_finite((float)$score) && $score >= 0 && $score <= 10;
++    }
++
++    private static function completedCondition() {
++        return "bt.TrangThaiNhapDiem = 'KhopDiem'
++            AND bt.DiemVong1 BETWEEN 0 AND 10 AND bt.DiemVong2 BETWEEN 0 AND 10
++            AND bt.DiemSo BETWEEN 0 AND 10
++            AND ((ABS(bt.DiemVong1 - bt.DiemVong2) <= 0.5
++                AND bt.DiemSo = ROUND((bt.DiemVong1 + bt.DiemVong2) / 2, 2))
++              OR (ABS(bt.DiemVong1 - bt.DiemVong2) > 0.5
++                AND bt.DiemVong3 BETWEEN 0 AND 10 AND bt.DiemSo = bt.DiemVong3)
++              OR EXISTS (SELECT 1 FROM PhucKhao pk JOIN HoSoThiSinh hs ON pk.MaThiSinh = hs.MaThiSinh
++                WHERE hs.SoBaoDanh = bt.SoBaoDanh AND pk.MaMonThi = b.MaMonThi
++                  AND pk.TrangThai = 'DaCoKetQua' AND pk.DiemSauPhucKhao = bt.DiemSo))";
++    }
++
+     public static function getAllSubjects() {
+         $db = DB::getInstance();
+         if (!$db) return [];
+-        return $db->query("SELECT * FROM MonThi ORDER BY MaMonThi")->fetchAll();
++        $condition = self::completedCondition();
++        $sql = "SELECT m.*, COALESCE(p.Total, 0) AS TongBaiThi, COALESCE(p.Completed, 0) AS SoBaiHoanThanh,
++                    CASE WHEN p.Total > 0 THEN ROUND(100.0 * p.Completed / p.Total, 2) ELSE 0 END AS TienDoThucTe
++                FROM MonThi m LEFT JOIN (
++                    SELECT b.MaMonThi, COUNT(*) AS Total,
++                        SUM(CASE WHEN $condition THEN 1 ELSE 0 END) AS Completed
++                    FROM BaiThi bt JOIN BiBaiThi b ON bt.MaBi = b.MaBi GROUP BY b.MaMonThi
++                ) p ON m.MaMonThi = p.MaMonThi ORDER BY m.MaMonThi";
++        $subjects = $db->query($sql)->fetchAll();
++        foreach ($subjects as &$subject) $subject['TienDoNhapDiem'] = $subject['TienDoThucTe'];
++        return $subjects;
+     }
+ 
+     public static function getAllBags() {
+         $db = DB::getInstance();
+         if (!$db) return [];
+-        $sql = "SELECT b.*, m.TenMonThi 
++        $sql = "SELECT b.*, m.TenMonThi
+                 FROM BiBaiThi b
+                 JOIN MonThi m ON b.MaMonThi = m.MaMonThi
+                 ORDER BY b.MaMonThi, b.MaBi";
+@@ -22,7 +55,7 @@
+     public static function getExamsByBag($maBi) {
+         $db = DB::getInstance();
+         if (!$db) return [];
+-        $sql = "SELECT bt.*, b.MaMonThi, m.TenMonThi
++        $sql = "SELECT bt.*, b.MaMonThi, m.TenMonThi, m.TrangThaiKhoaDiem
+                 FROM BaiThi bt
+                 JOIN BiBaiThi b ON bt.MaBi = b.MaBi
+                 JOIN MonThi m ON b.MaMonThi = m.MaMonThi
+@@ -36,7 +69,7 @@
+     public static function getAllExamsWithPhach() {
+         $db = DB::getInstance();
+         if (!$db) return [];
+-        $sql = "SELECT bt.*, b.MaMonThi, m.TenMonThi, ts.HoTen, hs.SoBaoDanh
++        $sql = "SELECT bt.*, b.MaMonThi, m.TenMonThi, m.TrangThaiKhoaDiem, ts.HoTen, hs.SoBaoDanh
+                 FROM BaiThi bt
+                 JOIN BiBaiThi b ON bt.MaBi = b.MaBi
+                 JOIN MonThi m ON b.MaMonThi = m.MaMonThi
+@@ -49,7 +82,7 @@
+     public static function getScoresBySBD($sbd) {
+         $db = DB::getInstance();
+         if (!$db) return [];
+-        $sql = "SELECT bt.*, b.MaMonThi, m.TenMonThi, m.HeSo, m.TrangThaiCongBo
++        $sql = "SELECT bt.*, b.MaMonThi, m.TenMonThi, m.TrangThaiKhoaDiem, m.HeSo, m.TrangThaiCongBo
+                 FROM BaiThi bt
+                 JOIN BiBaiThi b ON bt.MaBi = b.MaBi
+                 JOIN MonThi m ON b.MaMonThi = m.MaMonThi
+@@ -61,62 +94,120 @@
+     }
+ 
+     public static function updateScore($maBaiThi, $score1, $score2, $score3 = null, $reason = '') {
+-        $db = DB::getInstance();
+-        if (!$db) return false;
+-
++        self::$lastError = '';
++        $db = DB::getInstance();
++        if (!$db) { self::$lastError = 'Không thể kết nối cơ sở dữ liệu.'; return false; }
+         foreach ([$score1, $score2] as $score) {
+-            if (!is_numeric($score) || $score < 0 || $score > 10) return false;
+-        }
+-        if ($score3 !== null && $score3 !== '' && (!is_numeric($score3) || $score3 < 0 || $score3 > 10)) return false;
+-        $s1 = floatval($score1);
+-        $s2 = floatval($score2);
+-        $finalScore = null;
+-        $status = 'KhopDiem';
+-
+-        // Quy chế lệch điểm: nếu |s1 - s2| <= 0.5 => lấy trung bình; nếu > 0.5 và có s3 => tính theo trọng tài
+-        if (abs($s1 - $s2) <= 0.5) {
+-            $finalScore = round(($s1 + $s2) / 2, 2);
++            if (!self::isValidScore($score)) {
++                self::$lastError = 'Điểm bài thi phải là số từ 0 đến 10.';
++                return false;
++            }
++        }
++        if ($score3 !== null && $score3 !== '' && !self::isValidScore($score3)) {
++            self::$lastError = 'Điểm bài thi phải là số từ 0 đến 10.';
++            return false;
++        }
++        try {
++            $subject = $db->prepare('SELECT b.MaMonThi FROM BaiThi bt JOIN BiBaiThi b ON bt.MaBi = b.MaBi WHERE bt.MaBaiThi = ?');
++            $subject->execute([$maBaiThi]);
++            $subjectId = $subject->fetchColumn();
++            if ($subjectId === false) { self::$lastError = 'Không tìm thấy bài thi.'; return false; }
++            $db->beginTransaction();
++            $lock = $db->prepare('SELECT TrangThaiKhoaDiem FROM MonThi WHERE MaMonThi = ? FOR UPDATE');
++            $lock->execute([$subjectId]);
++            if ($lock->fetchColumn() !== 'DangMo') {
++                $db->rollBack();
++                self::$lastError = 'Môn thi đã khóa điểm, không thể cập nhật';
++                return false;
++            }
++            $s1 = floatval($score1);
++            $s2 = floatval($score2);
++            $finalScore = null;
+             $status = 'KhopDiem';
+-        } else {
+-            if ($score3 !== null && $score3 !== '') {
+-                $s3 = floatval($score3);
+-                $finalScore = $s3;
++
++            // Quy chế lệch điểm: nếu |s1 - s2| <= 0.5 => lấy trung bình; nếu > 0.5 và có s3 => tính theo trọng tài
++            if (abs($s1 - $s2) <= 0.5) {
++                $finalScore = round(($s1 + $s2) / 2, 2);
+                 $status = 'KhopDiem';
+             } else {
+-                $status = 'LechDiem';
+-                $finalScore = round(($s1 + $s2) / 2, 2);
+-            }
+-        }
+-
+-        $sql = "UPDATE BaiThi SET 
+-                DiemVong1 = :s1, 
+-                DiemVong2 = :s2, 
+-                DiemVong3 = :s3, 
+-                DiemSo = :finalScore, 
+-                TrangThaiNhapDiem = :status,
+-                ThoiGianNhapDiem = NOW(),
+-                ThoiGianCapNhat = NOW()
+-                WHERE MaBaiThi = :id AND EXISTS (
+-                    SELECT 1 FROM BiBaiThi b JOIN MonThi m ON b.MaMonThi = m.MaMonThi
+-                    WHERE b.MaBi = BaiThi.MaBi AND m.TrangThaiKhoaDiem = 'DangMo'
+-                )";
+-
+-        $stmt = $db->prepare($sql);
+-        $stmt->execute([
+-            's1' => $s1,
+-            's2' => $s2,
+-            's3' => ($score3 !== null && $score3 !== '') ? floatval($score3) : null,
+-            'finalScore' => $finalScore,
+-            'status' => $status,
+-            'id' => $maBaiThi
+-        ]);
+-        return $stmt->rowCount() > 0;
++                if ($score3 !== null && $score3 !== '') {
++                    $s3 = floatval($score3);
++                    $finalScore = $s3;
++                    $status = 'KhopDiem';
++                } else {
++                    $status = 'LechDiem';
++                    $finalScore = round(($s1 + $s2) / 2, 2);
++                }
++            }
++
++            $sql = "UPDATE BaiThi SET
++                    DiemVong1 = :s1,
++                    DiemVong2 = :s2,
++                    DiemVong3 = :s3,
++                    DiemSo = :finalScore,
++                    TrangThaiNhapDiem = :status,
++                    ThoiGianNhapDiem = NOW(),
++                    ThoiGianCapNhat = NOW()
++                    WHERE MaBaiThi = :id AND EXISTS (
++                        SELECT 1 FROM BiBaiThi b JOIN MonThi m ON b.MaMonThi = m.MaMonThi
++                        WHERE b.MaBi = BaiThi.MaBi AND m.TrangThaiKhoaDiem = 'DangMo'
++                    )";
++
++            $stmt = $db->prepare($sql);
++            $stmt->execute([
++                's1' => $s1,
++                's2' => $s2,
++                's3' => ($score3 !== null && $score3 !== '') ? floatval($score3) : null,
++                'finalScore' => $finalScore,
++                'status' => $status,
++                'id' => $maBaiThi
++            ]);
++            $db->commit();
++            return true;
++        } catch (PDOException $e) {
++            if ($db->inTransaction()) $db->rollBack();
++            self::$lastError = 'Không thể lưu điểm bài thi. Vui lòng thử lại.';
++            return false;
++        }
+     }
+ 
+     public static function lockSubject($maMonThi) {
+-        $db = DB::getInstance();
+-        if (!$db) return false;
+-        $stmt = $db->prepare("UPDATE MonThi SET TrangThaiKhoaDiem = 'DaKhoa', TienDoNhapDiem = 100.0 WHERE MaMonThi = :m");
+-        return $stmt->execute(['m' => $maMonThi]);
++        self::$lastError = '';
++        $db = DB::getInstance();
++        if (!$db) { self::$lastError = 'Không thể kết nối cơ sở dữ liệu.'; return false; }
++        try {
++            $db->beginTransaction();
++            $subject = $db->prepare('SELECT TrangThaiKhoaDiem FROM MonThi WHERE MaMonThi = ? FOR UPDATE');
++            $subject->execute([$maMonThi]);
++            $state = $subject->fetchColumn();
++            if ($state === false) {
++                $db->rollBack(); self::$lastError = 'Không tìm thấy môn thi.'; return false;
++            }
++            if ($state === 'DaKhoa') {
++                $db->rollBack(); self::$lastError = 'Môn thi đã khóa điểm, không thể cập nhật'; return false;
++            }
++            $condition = self::completedCondition();
++            $progress = $db->prepare("SELECT COUNT(*) AS Total,
++                SUM(CASE WHEN $condition THEN 1 ELSE 0 END) AS Completed
++                FROM BaiThi bt JOIN BiBaiThi b ON bt.MaBi = b.MaBi WHERE b.MaMonThi = ?");
++            $progress->execute([$maMonThi]);
++            $counts = $progress->fetch();
++            $missing = $db->prepare('SELECT COUNT(*) FROM BiBaiThi b WHERE b.MaMonThi = ?
++                AND b.SoLuongBaiThiThucTe > (SELECT COUNT(*) FROM BaiThi bt WHERE bt.MaBi = b.MaBi)');
++            $missing->execute([$maMonThi]);
++            if ((int)$counts['Total'] === 0 || (int)$counts['Total'] !== (int)$counts['Completed'] || $missing->fetchColumn()) {
++                $db->rollBack();
++                self::$lastError = 'Chưa hoàn thành nhập điểm, không thể khóa điểm';
++                return false;
++            }
++            $stmt = $db->prepare("UPDATE MonThi SET TrangThaiKhoaDiem = 'DaKhoa', TienDoNhapDiem = 100.0 WHERE MaMonThi = ?");
++            $stmt->execute([$maMonThi]);
++            $db->commit();
++            return true;
++        } catch (PDOException $e) {
++            if ($db->inTransaction()) $db->rollBack();
++            self::$lastError = 'Không thể khóa điểm. Vui lòng thử lại.';
++            return false;
++        }
+     }
+ }
+--- a/models/tai_khoan.php
++++ b/models/tai_khoan.php
+@@ -4,6 +4,20 @@
+  * Tương tác CSDL qua DB::getInstance() theo chuẩn Viblo MVC
+  */
+ class TaiKhoan {
++    private static $lastError = '';
++
++    public static function getLastError() {
++        return self::$lastError;
++    }
++
++    public static function usernameExists($username) {
++        $db = DB::getInstance();
++        if (!$db) return false;
++        $stmt = $db->prepare('SELECT 1 FROM TaiKhoan WHERE TenDangNhap = :username LIMIT 1');
++        $stmt->execute(['username' => $username]);
++        return $stmt->fetchColumn() !== false;
++    }
++
+     public static function authenticate($username, $password) {
+         $db = DB::getInstance();
+         if (!$db) return null;
+@@ -45,9 +59,21 @@
+     }
+ 
+     public static function create($data) {
++        self::$lastError = '';
+         $db = DB::getInstance();
+-        if (!$db) return false;
++        if (!$db) { self::$lastError = 'Không thể kết nối cơ sở dữ liệu.'; return false; }
+         try {
++            if (self::usernameExists($data['TenDangNhap'])) {
++                self::$lastError = 'Tên đăng nhập đã tồn tại';
++                return false;
++            }
++            $roles = ['Admin', 'SoGDDT', 'THCS', 'THPT', 'ThuKyCoiThi', 'ThuKyChamThi', 'ThuKyPhucKhao', 'ThiSinh', 'HoiDongThi', 'HoiDongCham', 'HoiDongPhucKhao'];
++            if (!is_string($data['TenDangNhap']) || !preg_match('/^[a-zA-Z0-9_]{3,30}$/D', $data['TenDangNhap'])
++                || !is_string($data['MatKhau']) || strlen($data['MatKhau']) < 3 || strlen($data['MatKhau']) > 50
++                || !in_array($data['VaiTro'], $roles, true)) {
++                self::$lastError = 'Thông tin tài khoản không hợp lệ.';
++                return false;
++            }
+             $sql = "INSERT INTO TaiKhoan (MaTaiKhoan, TenDangNhap, MatKhauBam, VaiTro, QuyenTruyCap, Email, Sdt, TrangThai)
+                     VALUES (:MaTaiKhoan, :TenDangNhap, :MatKhauBam, :VaiTro, :QuyenTruyCap, :Email, :Sdt, :TrangThai)";
+             $stmt = $db->prepare($sql);
+@@ -62,8 +88,9 @@
+                 'TrangThai' => $data['TrangThai'] ?? 'KichHoat'
+             ]);
+         } catch (PDOException $e) {
+-            if ($e->getCode() === '23000') return false;
+-            throw $e;
++            self::$lastError = $e->getCode() === '23000' && self::usernameExists($data['TenDangNhap'])
++                ? 'Tên đăng nhập đã tồn tại' : 'Không thể tạo tài khoản. Vui lòng kiểm tra dữ liệu và thử lại.';
++            return false;
+         }
+     }
+ 
+--- a/models/phuc_khao.php
++++ b/models/phuc_khao.php
+@@ -2,7 +2,15 @@
+ /**
+  * MODEL: PHÚC KHẢO BÀI THI (PhucKhao)
+  */
++require_once __DIR__ . '/bai_thi.php';
++
+ class PhucKhao {
++    private static $lastError = '';
++
++    public static function getLastError() {
++        return self::$lastError;
++    }
++
+     public static function all() {
+         $db = DB::getInstance();
+         if (!$db) return [];
+@@ -55,39 +63,59 @@
+         ]);
+     }
+ 
+-    public static function updateResult($maPhucKhao, $diemMoi, $ghiChu, $maCanBo) {
++    public static function updateResult($maPhucKhao, $diemMoi, $ghiChu, $maCanBo, $maTaiKhoan = null) {
++        self::$lastError = '';
++        if (!BaiThi::isValidScore($diemMoi)) {
++            self::$lastError = 'Điểm phúc khảo phải là số từ 0 đến 10.';
++            return false;
++        }
++        if (!is_string($ghiChu) || trim($ghiChu) === '') {
++            self::$lastError = 'Vui lòng nhập biên bản hoặc lý do điều chỉnh.';
++            return false;
++        }
+         $db = DB::getInstance();
+-        if (!$db) return false;
+-        if (!is_numeric($diemMoi) || $diemMoi < 0 || $diemMoi > 10) return false;
++        if (!$db) { self::$lastError = 'Không thể kết nối cơ sở dữ liệu.'; return false; }
+         try {
+             $db->beginTransaction();
+-            $lookup = $db->prepare("SELECT pk.MaThiSinh, pk.MaMonThi FROM PhucKhao pk WHERE MaPhucKhao = :id FOR UPDATE");
++            $lookup = $db->prepare('SELECT MaThiSinh, MaMonThi, TrangThai FROM PhucKhao WHERE MaPhucKhao = :id FOR UPDATE');
+             $lookup->execute(['id' => $maPhucKhao]);
+             $appeal = $lookup->fetch();
+-            if (!$appeal) { $db->rollBack(); return false; }
+-            $exam = $db->prepare("UPDATE BaiThi bt JOIN BiBaiThi b ON bt.MaBi = b.MaBi
+-                JOIN HoSoThiSinh hs ON bt.SoBaoDanh = hs.SoBaoDanh
+-                SET bt.DiemSo = :score, bt.TrangThaiNhapDiem = 'KhopDiem', bt.ThoiGianCapNhat = NOW()
+-                WHERE hs.MaThiSinh = :candidate AND b.MaMonThi = :subject");
+-            $exam->execute(['score' => $diemMoi, 'candidate' => $appeal['MaThiSinh'], 'subject' => $appeal['MaMonThi']]);
+-            $sql = "UPDATE PhucKhao SET
+-                    DiemSauPhucKhao = :diemMoi,
+-                    TrangThai = 'DaCoKetQua',
+-                    GhiChu = :ghiChu,
+-                    MaCanBo = :maCanBo,
+-                    ThoiGianNhapKetQua = NOW()
+-                    WHERE MaPhucKhao = :id";
+-            $stmt = $db->prepare($sql);
+-            $stmt->execute([
+-                'diemMoi' => floatval($diemMoi),
+-                'ghiChu' => $ghiChu,
+-                'maCanBo' => $maCanBo,
+-                'id' => $maPhucKhao
+-            ]);
++            if (!$appeal || !in_array($appeal['TrangThai'], ['ChoXuLy', 'DangCham'], true)) {
++                $db->rollBack();
++                self::$lastError = 'Hồ sơ phúc khảo không tồn tại hoặc không ở trạng thái được ghi nhận kết quả.';
++                return false;
++            }
++            $officer = $db->prepare('SELECT MaCanBo, MaTaiKhoan FROM CanBo WHERE MaCanBo = ?');
++            $officer->execute([$maCanBo]);
++            $processor = $officer->fetch();
++            if (!$processor) {
++                $db->rollBack(); self::$lastError = 'Cán bộ xử lý không tồn tại.'; return false;
++            }
++            $findExam = $db->prepare('SELECT bt.MaBaiThi, bt.DiemSo FROM BaiThi bt
++                JOIN BiBaiThi b ON bt.MaBi = b.MaBi JOIN HoSoThiSinh hs ON bt.SoBaoDanh = hs.SoBaoDanh
++                WHERE hs.MaThiSinh = :candidate AND b.MaMonThi = :subject FOR UPDATE');
++            $findExam->execute(['candidate' => $appeal['MaThiSinh'], 'subject' => $appeal['MaMonThi']]);
++            $exams = $findExam->fetchAll();
++            if (count($exams) !== 1 || !BaiThi::isValidScore($exams[0]['DiemSo'])) {
++                $db->rollBack(); self::$lastError = 'Không tìm thấy duy nhất bài thi có điểm hợp lệ để phúc khảo.'; return false;
++            }
++            $exam = $exams[0];
++            // Phúc khảo hợp lệ được cập nhật cả khi môn đã khóa nhập điểm thông thường.
++            $updateExam = $db->prepare("UPDATE BaiThi SET DiemSo = :score, TrangThaiNhapDiem = 'KhopDiem',
++                ThoiGianCapNhat = NOW() WHERE MaBaiThi = :id");
++            $updateExam->execute(['score' => $diemMoi, 'id' => $exam['MaBaiThi']]);
++            $stmt = $db->prepare("UPDATE PhucKhao SET DiemSauPhucKhao = :score, TrangThai = 'DaCoKetQua',
++                GhiChu = :note, MaCanBo = :officer, ThoiGianNhapKetQua = NOW() WHERE MaPhucKhao = :id");
++            $stmt->execute(['score' => $diemMoi, 'note' => $ghiChu, 'officer' => $maCanBo, 'id' => $maPhucKhao]);
++            $history = $db->prepare('INSERT INTO LichSuDieuChinhDiem
++                (MaDieuChinh, MaBaiThi, DiemCu, DiemMoi, LyDo, MaTaiKhoan) VALUES (?, ?, ?, ?, ?, ?)');
++            $history->execute(['DC-' . bin2hex(random_bytes(12)), $exam['MaBaiThi'], $exam['DiemSo'],
++                $diemMoi, 'Phúc khảo ' . $maPhucKhao . ': ' . $ghiChu, $maTaiKhoan ?? $processor['MaTaiKhoan']]);
+             $db->commit();
+             return true;
+-        } catch (Exception $e) {
++        } catch (PDOException $e) {
+             if ($db->inTransaction()) $db->rollBack();
++            self::$lastError = 'Không thể ghi nhận kết quả phúc khảo. Vui lòng kiểm tra dữ liệu và thử lại.';
+             return false;
+         }
+     }
+--- a/controllers/phuckhao_controller.php
++++ b/controllers/phuckhao_controller.php
+@@ -28,14 +28,14 @@
+         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+             $pkId = trim($_POST['appeal_id'] ?? '');
+             $newScore = $_POST['new_score'] ?? '';
+-            $note = trim($_POST['note'] ?? 'Cập nhật điểm đối thoại hội đồng');
+-            $officerId = trim($_POST['officer_id'] ?? 'CB-05');
++            $note = trim($_POST['note'] ?? '');
++            $officerId = trim($_POST['officer_id'] ?? '');
+ 
+-            if (PhucKhao::updateResult($pkId, $newScore, $note, $officerId)) {
++            if (PhucKhao::updateResult($pkId, $newScore, $note, $officerId, $user['MaTaiKhoan'])) {
+                 NhatKy::log('CapNhatPhucKhao', $user['MaTaiKhoan'], 'PhucKhao', $pkId, null, 'Diem moi: ' . $newScore, $note);
+                 $this->setFlash('success', 'Đã cập nhật kết quả phúc khảo thành công!');
+             } else {
+-                $this->setFlash('danger', 'Lỗi cập nhật kết quả phúc khảo.');
++                $this->setFlash('danger', PhucKhao::getLastError());
+             }
+         }
+         $this->redirect('phuckhao', 'index');
+--- a/controllers/chamthi_controller.php
++++ b/controllers/chamthi_controller.php
+@@ -43,8 +43,8 @@
+         $user = $this->requireAuth(['ThuKyChamThi', 'HoiDongCham', 'Admin']);
+         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+             $examId = $_POST['exam_id'] ?? '';
+-            $s1 = $_POST['score1'] ?? 0;
+-            $s2 = $_POST['score2'] ?? 0;
++            $s1 = $_POST['score1'] ?? '';
++            $s2 = $_POST['score2'] ?? '';
+             $s3 = isset($_POST['score3']) && $_POST['score3'] !== '' ? $_POST['score3'] : null;
+             $reason = trim($_POST['reason'] ?? 'Nhập điểm vòng 1 & 2');
+ 
+@@ -52,7 +52,7 @@
+                 NhatKy::log('NhapDieuChinhDiem', $user['MaTaiKhoan'], 'BaiThi', $examId, null, "V1: $s1, V2: $s2, V3: $s3", $reason);
+                 $this->setFlash('success', 'Đã lưu điểm bài thi mã ' . $examId . ' thành công!');
+             } else {
+-                $this->setFlash('danger', 'Lỗi lưu điểm bài thi.');
++                $this->setFlash('danger', BaiThi::getLastError());
+             }
+         }
+         $this->redirect('chamthi', 'index');
+@@ -62,9 +62,12 @@
+         $user = $this->requireAuth(['ThuKyChamThi', 'HoiDongCham', 'Admin']);
+         $subject = $_GET['subject'] ?? '';
+         if ($subject) {
+-            BaiThi::lockSubject($subject);
+-            NhatKy::log('KhoaDiemMonThi', $user['MaTaiKhoan'], 'MonThi', $subject, 'DangMo', 'DaKhoa', 'Hoàn tất nhập điểm môn');
+-            $this->setFlash('success', 'Đã khóa điểm môn thi: ' . $subject);
++            if (BaiThi::lockSubject($subject)) {
++                NhatKy::log('KhoaDiemMonThi', $user['MaTaiKhoan'], 'MonThi', $subject, 'DangMo', 'DaKhoa', 'Hoàn tất nhập điểm môn');
++                $this->setFlash('success', 'Đã khóa điểm môn thi: ' . $subject);
++            } else {
++                $this->setFlash('danger', BaiThi::getLastError());
++            }
+         }
+         $this->redirect('chamthi', 'index');
+     }
+--- a/controllers/admin_controller.php
++++ b/controllers/admin_controller.php
+@@ -33,9 +33,13 @@
+     public function users() {
+         $this->requireAuth(['Admin']);
+         $users = TaiKhoan::all();
++        $oldUser = $_SESSION['old_user'] ?? [];
++        unset($_SESSION['old_user']);
+         $this->render('users', [
+             'title' => 'Quản Lý Tài Khoản Người Dùng',
+-            'users' => $users
++            'users' => $users,
++            'oldUser' => $oldUser,
++            'userError' => !empty($oldUser) ? ($_SESSION['flash']['message'] ?? '') : ''
+         ]);
+     }
+ 
+@@ -45,7 +49,7 @@
+             $data = [
+                 'MaTaiKhoan' => 'TK-' . strtoupper(substr(uniqid(), -6)),
+                 'TenDangNhap' => trim($_POST['username'] ?? ''),
+-                'MatKhau' => trim($_POST['password'] ?? '123'),
++                'MatKhau' => $_POST['password'] ?? '',
+                 'VaiTro' => trim($_POST['role'] ?? 'THCS'),
+                 'Email' => trim($_POST['email'] ?? ''),
+                 'Sdt' => trim($_POST['phone'] ?? ''),
+@@ -53,9 +57,11 @@
+             ];
+ 
+             if (TaiKhoan::create($data)) {
++                unset($_SESSION['old_user']);
+                 $this->setFlash('success', 'Thêm tài khoản mới thành công.');
+             } else {
+-                $this->setFlash('danger', 'Tên đăng nhập đã tồn tại hoặc dữ liệu không hợp lệ.');
++                $_SESSION['old_user'] = array_intersect_key($data, array_flip(['TenDangNhap', 'VaiTro', 'Email', 'Sdt']));
++                $this->setFlash('danger', TaiKhoan::getLastError());
+             }
+         }
+         $this->redirect('admin', 'users');
+--- a/controllers/sogddt_controller.php
++++ b/controllers/sogddt_controller.php
+@@ -36,13 +36,44 @@
+         $sites = CoiThi::getAllSites();
+         $councils = CoiThi::getAllCouncils();
+         $rooms = CoiThi::getAllRooms();
++        $oldCouncil = $_SESSION['old_council'] ?? [];
++        unset($_SESSION['old_council']);
++        $_SESSION['council_csrf'] = $_SESSION['council_csrf'] ?? bin2hex(random_bytes(32));
+ 
+         $this->render('councils', [
+             'title' => 'Thành Lập Điểm Thi & Hội Đồng Thi',
+             'sites' => $sites,
+             'councils' => $councils,
+-            'rooms' => $rooms
++            'rooms' => $rooms,
++            'oldCouncil' => $oldCouncil,
++            'councilToken' => $_SESSION['council_csrf'],
++            'councilError' => !empty($oldCouncil) ? ($_SESSION['flash']['message'] ?? '') : ''
+         ]);
++    }
++
++    public function createCouncil() {
++        $user = $this->requireAuth(['SoGDDT', 'Admin']);
++        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
++            $this->redirect('sogddt', 'councils');
++        }
++        if (!is_string($_POST['csrf_token'] ?? null) || !isset($_SESSION['council_csrf'])
++            || !hash_equals($_SESSION['council_csrf'], $_POST['csrf_token'])) {
++            $this->setFlash('danger', 'Phiên biểu mẫu không hợp lệ. Vui lòng thử lại.');
++            $this->redirect('sogddt', 'councils');
++        }
++        $fields = ['council_id' => 'MaHoiDong', 'council_name' => 'TenHoiDong', 'council_type' => 'LoaiHoiDong',
++            'decision' => 'SoQuyetDinh', 'start_time' => 'ThoiGianBatDau', 'end_time' => 'ThoiGianKetThuc', 'site_id' => 'MaDiemThi'];
++        $data = [];
++        foreach ($fields as $input => $column) $data[$column] = is_string($_POST[$input] ?? null) ? trim($_POST[$input]) : '';
++        $result = CoiThi::createCouncil($data);
++        if ($result['success']) {
++            unset($_SESSION['old_council']);
++            NhatKy::log('ThanhLapHoiDongThi', $user['MaTaiKhoan'], 'HoiDongThi', $data['MaHoiDong'], null, $data, 'Thành lập hội đồng thi');
++        } else {
++            $_SESSION['old_council'] = $data;
++        }
++        $this->setFlash($result['success'] ? 'success' : 'danger', $result['message']);
++        $this->redirect('sogddt', 'councils');
+     }
+ 
+     public function phach() {
+--- a/views/chamthi/index.php
++++ b/views/chamthi/index.php
+@@ -86,9 +86,13 @@
+                         </span>
+                     </td>
+                     <td>
++                        <?php if ($ex['TrangThaiKhoaDiem'] === 'DaKhoa'): ?>
++                        <span style="color: #64748b; font-size: 13px;">Chỉ xem (đã khóa)</span>
++                        <?php else: ?>
+                         <button class="btn btn-outline btn-sm" onclick="openScoreModal('<?= $ex['MaBaiThi'] ?>', '<?= $ex['MaPhach'] ?>', '<?= $ex['DiemVong1'] ?? '' ?>', '<?= $ex['DiemVong2'] ?? '' ?>', '<?= $ex['DiemVong3'] ?? '' ?>')">
+                             ✏️ Nhập / Sửa Điểm
+                         </button>
++                        <?php endif; ?>
+                     </td>
+                 </tr>
+                 <?php endforeach; ?>
+--- a/views/admin/users.php
++++ b/views/admin/users.php
+@@ -48,41 +48,44 @@
+ </div>
+ 
+ <!-- MODAL THÊM TÀI KHOẢN MỚI (ÁP DỤNG REGEX VALIDATION) -->
+-<div id="modalAddUser" class="modal-overlay">
++<div id="modalAddUser" class="modal-overlay<?= !empty($oldUser) ? ' active' : '' ?>">
+     <div class="modal-content">
+         <div class="modal-header">
+             <h4>Thêm Tài Khoản Người Dùng Mới</h4>
+             <button class="modal-close" onclick="closeModal('modalAddUser')">&times;</button>
+         </div>
++        <?php if (!empty($userError)): ?>
++        <div class="alert alert-danger"><?= htmlspecialchars($userError, ENT_QUOTES, 'UTF-8') ?></div>
++        <?php endif; ?>
+         <form action="index.php?controller=admin&action=createUser" method="POST">
+             <div class="form-group">
+                 <label class="form-label">Tên đăng nhập (*)</label>
+-                <input type="text" name="username" class="form-control" required data-validate="username" placeholder="Ví dụ: giaovien_toan">
++                <input type="text" name="username" class="form-control" required data-validate="username" placeholder="Ví dụ: giaovien_toan" value="<?= htmlspecialchars($oldUser['TenDangNhap'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
+             </div>
+             <div class="form-group">
+                 <label class="form-label">Mật khẩu (*)</label>
+-                <input type="password" name="password" class="form-control" value="123" required data-validate="password">
++                <input type="password" name="password" class="form-control" value="<?= empty($oldUser) ? '123' : '' ?>" required data-validate="password" autocomplete="new-password">
+             </div>
+             <div class="form-group">
+                 <label class="form-label">Vai trò (Role) (*)</label>
+                 <select name="role" class="form-control" required>
+-                    <option value="Admin">Admin (Quản trị viên)</option>
+-                    <option value="SoGDDT">SoGDDT (Cán bộ Sở GD&ĐT)</option>
+-                    <option value="THCS">THCS (Trường THCS)</option>
+-                    <option value="THPT">THPT (Trường THPT)</option>
+-                    <option value="ThuKyCoiThi">ThuKyCoiThi (Hội đồng coi thi)</option>
+-                    <option value="ThuKyChamThi">ThuKyChamThi (Hội đồng chấm thi)</option>
+-                    <option value="ThuKyPhucKhao">ThuKyPhucKhao (Hội đồng phúc khảo)</option>
+-                    <option value="ThiSinh">ThiSinh (Thí sinh / Phụ huynh)</option>
++                    <option value="Admin" <?= ($oldUser['VaiTro'] ?? 'Admin') === 'Admin' ? 'selected' : '' ?>>Admin (Quản trị viên)</option>
++                    <option value="SoGDDT" <?= ($oldUser['VaiTro'] ?? 'Admin') === 'SoGDDT' ? 'selected' : '' ?>>SoGDDT (Cán bộ Sở GD&ĐT)</option>
++                    <option value="THCS" <?= ($oldUser['VaiTro'] ?? 'Admin') === 'THCS' ? 'selected' : '' ?>>THCS (Trường THCS)</option>
++                    <option value="THPT" <?= ($oldUser['VaiTro'] ?? 'Admin') === 'THPT' ? 'selected' : '' ?>>THPT (Trường THPT)</option>
++                    <option value="ThuKyCoiThi" <?= ($oldUser['VaiTro'] ?? 'Admin') === 'ThuKyCoiThi' ? 'selected' : '' ?>>ThuKyCoiThi (Hội đồng coi thi)</option>
++                    <option value="ThuKyChamThi" <?= ($oldUser['VaiTro'] ?? 'Admin') === 'ThuKyChamThi' ? 'selected' : '' ?>>ThuKyChamThi (Hội đồng chấm thi)</option>
++                    <option value="ThuKyPhucKhao" <?= ($oldUser['VaiTro'] ?? 'Admin') === 'ThuKyPhucKhao' ? 'selected' : '' ?>>ThuKyPhucKhao (Hội đồng phúc khảo)</option>
++                    <option value="ThiSinh" <?= ($oldUser['VaiTro'] ?? 'Admin') === 'ThiSinh' ? 'selected' : '' ?>>ThiSinh (Thí sinh / Phụ huynh)</option>
+                 </select>
+             </div>
+             <div class="form-group">
+                 <label class="form-label">Email</label>
+-                <input type="email" name="email" class="form-control" data-validate="email" placeholder="email@hcm.edu.vn">
++                <input type="email" name="email" class="form-control" data-validate="email" placeholder="email@hcm.edu.vn" value="<?= htmlspecialchars($oldUser['Email'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
+             </div>
+             <div class="form-group">
+                 <label class="form-label">Số điện thoại</label>
+-                <input type="text" name="phone" class="form-control" data-validate="phone" placeholder="0901234567">
++                <input type="text" name="phone" class="form-control" data-validate="phone" placeholder="0901234567" value="<?= htmlspecialchars($oldUser['Sdt'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
+             </div>
+             <div class="modal-footer">
+                 <button type="button" class="btn btn-outline" onclick="closeModal('modalAddUser')">Hủy bỏ</button>
+--- a/views/sogddt/councils.php
++++ b/views/sogddt/councils.php
+@@ -31,6 +31,7 @@
+ <div class="card">
+     <div class="card-header">
+         <h3 class="card-title">📋 Danh Sách Hội Đồng Thi (Coi thi, Chấm thi, Phúc khảo)</h3>
++        <button class="btn btn-primary btn-sm" onclick="openModal('modalAddCouncil')">+ Thành Lập Hội Đồng</button>
+     </div>
+     <div class="table-responsive">
+         <table class="table">
+@@ -65,3 +66,65 @@
+         </table>
+     </div>
+ </div>
++
++<div id="modalAddCouncil" class="modal-overlay<?= !empty($oldCouncil) ? ' active' : '' ?>">
++    <div class="modal-content">
++        <div class="modal-header">
++            <h4>Thành Lập Hội Đồng Thi</h4>
++            <button class="modal-close" onclick="closeModal('modalAddCouncil')">&times;</button>
++        </div>
++        <?php if (!empty($councilError)): ?>
++        <div class="alert alert-danger"><?= htmlspecialchars($councilError, ENT_QUOTES, 'UTF-8') ?></div>
++        <?php endif; ?>
++        <form action="index.php?controller=sogddt&action=createCouncil" method="POST">
++            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($councilToken) ?>">
++            <div class="form-row">
++                <div class="form-group">
++                    <label class="form-label">Mã hội đồng (*)</label>
++                    <input type="text" name="council_id" class="form-control" required maxlength="50" pattern="[A-Za-z0-9_-]+" value="<?= htmlspecialchars($oldCouncil['MaHoiDong'] ?? '', ENT_QUOTES, 'UTF-8') ?>" placeholder="HD-COI-02">
++                </div>
++                <div class="form-group">
++                    <label class="form-label">Loại hội đồng (*)</label>
++                    <select name="council_type" class="form-control" required>
++                        <?php foreach (['CoiThi' => 'Coi thi', 'ChamThi' => 'Chấm thi', 'PhucKhao' => 'Phúc khảo'] as $value => $label): ?>
++                        <option value="<?= $value ?>" <?= ($oldCouncil['LoaiHoiDong'] ?? 'CoiThi') === $value ? 'selected' : '' ?>><?= $label ?></option>
++                        <?php endforeach; ?>
++                    </select>
++                </div>
++            </div>
++            <div class="form-group">
++                <label class="form-label">Tên hội đồng (*)</label>
++                <input type="text" name="council_name" class="form-control" required maxlength="255" value="<?= htmlspecialchars($oldCouncil['TenHoiDong'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
++            </div>
++            <div class="form-row">
++                <div class="form-group">
++                    <label class="form-label">Số quyết định (*)</label>
++                    <input type="text" name="decision" class="form-control" required maxlength="100" value="<?= htmlspecialchars($oldCouncil['SoQuyetDinh'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
++                </div>
++                <div class="form-group">
++                    <label class="form-label">Điểm thi (*)</label>
++                    <select name="site_id" class="form-control" required>
++                        <option value="">Chọn điểm thi</option>
++                        <?php foreach ($sites as $site): if ($site['TrangThai'] !== 'HoatDong') continue; ?>
++                        <option value="<?= htmlspecialchars($site['MaDiemThi']) ?>" <?= ($oldCouncil['MaDiemThi'] ?? '') === $site['MaDiemThi'] ? 'selected' : '' ?>><?= htmlspecialchars($site['TenDiemThi']) ?></option>
++                        <?php endforeach; ?>
++                    </select>
++                </div>
++            </div>
++            <div class="form-row">
++                <div class="form-group">
++                    <label class="form-label">Thời gian bắt đầu (*)</label>
++                    <input type="datetime-local" name="start_time" class="form-control" required value="<?= htmlspecialchars($oldCouncil['ThoiGianBatDau'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
++                </div>
++                <div class="form-group">
++                    <label class="form-label">Thời gian kết thúc (*)</label>
++                    <input type="datetime-local" name="end_time" class="form-control" required value="<?= htmlspecialchars($oldCouncil['ThoiGianKetThuc'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
++                </div>
++            </div>
++            <div class="modal-footer">
++                <button type="button" class="btn btn-outline" onclick="closeModal('modalAddCouncil')">Hủy bỏ</button>
++                <button type="submit" class="btn btn-primary">Thành Lập Hội Đồng</button>
++            </div>
++        </form>
++    </div>
++</div>
+--- a/views/phuckhao/index.php
++++ b/views/phuckhao/index.php
+@@ -42,9 +42,13 @@
+                         </td>
+                         <td><?= htmlspecialchars($pk['TenCanBoXuLy'] ?? '—') ?></td>
+                         <td>
++                            <?php if (in_array($pk['TrangThai'], ['ChoXuLy', 'DangCham'], true)): ?>
+                             <button class="btn btn-primary btn-sm" onclick="openAppealModal('<?= $pk['MaPhucKhao'] ?>', '<?= $pk['HoTen'] ?>', '<?= $pk['TenMonThi'] ?>', '<?= $pk['DiemTruocPhucKhao'] ?>')">
+                                 ✍️ Ghi Nhận Điểm
+                             </button>
++                            <?php else: ?>
++                            <span style="color: #64748b; font-size: 13px;">Chỉ xem</span>
++                            <?php endif; ?>
+                         </td>
+                     </tr>
+                     <?php endforeach; ?>

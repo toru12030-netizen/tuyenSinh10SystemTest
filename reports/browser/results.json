@@ -1,0 +1,20 @@
+{
+  "status": "Pass",
+  "total": 12,
+  "checks": [
+    "Duplicate account keeps form open and email",
+    "Duplicate form does not retain password",
+    "Duplicate error is visible inside modal",
+    "Council modal opens with existing UI",
+    "Created council appears in list",
+    "Browser council persisted in MySQL",
+    "Optional empty round 3 submits through real browser",
+    "Locked exam is read-only in browser",
+    "Completed appeal shows result and becomes read-only",
+    "Valid appeal updates locked exam in MySQL",
+    "Existing mobile layout still renders",
+    "No JavaScript runtime errors"
+  ],
+  "errors": [],
+  "database": "tuyensinh10_test_browser"
+}

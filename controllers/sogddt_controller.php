@@ -36,13 +36,44 @@ class SoGddtController extends BaseController {
         $sites = CoiThi::getAllSites();
         $councils = CoiThi::getAllCouncils();
         $rooms = CoiThi::getAllRooms();
+        $oldCouncil = $_SESSION['old_council'] ?? [];
+        unset($_SESSION['old_council']);
+        $_SESSION['council_csrf'] = $_SESSION['council_csrf'] ?? bin2hex(random_bytes(32));
 
         $this->render('councils', [
             'title' => 'Thành Lập Điểm Thi & Hội Đồng Thi',
             'sites' => $sites,
             'councils' => $councils,
-            'rooms' => $rooms
+            'rooms' => $rooms,
+            'oldCouncil' => $oldCouncil,
+            'councilToken' => $_SESSION['council_csrf'],
+            'councilError' => !empty($oldCouncil) ? ($_SESSION['flash']['message'] ?? '') : ''
         ]);
+    }
+
+    public function createCouncil() {
+        $user = $this->requireAuth(['SoGDDT', 'Admin']);
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            $this->redirect('sogddt', 'councils');
+        }
+        if (!is_string($_POST['csrf_token'] ?? null) || !isset($_SESSION['council_csrf'])
+            || !hash_equals($_SESSION['council_csrf'], $_POST['csrf_token'])) {
+            $this->setFlash('danger', 'Phiên biểu mẫu không hợp lệ. Vui lòng thử lại.');
+            $this->redirect('sogddt', 'councils');
+        }
+        $fields = ['council_id' => 'MaHoiDong', 'council_name' => 'TenHoiDong', 'council_type' => 'LoaiHoiDong',
+            'decision' => 'SoQuyetDinh', 'start_time' => 'ThoiGianBatDau', 'end_time' => 'ThoiGianKetThuc', 'site_id' => 'MaDiemThi'];
+        $data = [];
+        foreach ($fields as $input => $column) $data[$column] = is_string($_POST[$input] ?? null) ? trim($_POST[$input]) : '';
+        $result = CoiThi::createCouncil($data);
+        if ($result['success']) {
+            unset($_SESSION['old_council']);
+            NhatKy::log('ThanhLapHoiDongThi', $user['MaTaiKhoan'], 'HoiDongThi', $data['MaHoiDong'], null, $data, 'Thành lập hội đồng thi');
+        } else {
+            $_SESSION['old_council'] = $data;
+        }
+        $this->setFlash($result['success'] ? 'success' : 'danger', $result['message']);
+        $this->redirect('sogddt', 'councils');
     }
 
     public function phach() {

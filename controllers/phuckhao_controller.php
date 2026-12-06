@@ -27,15 +27,15 @@ class PhucKhaoController extends BaseController {
         $user = $this->requireAuth(['ThuKyPhucKhao', 'HoiDongPhucKhao', 'Admin']);
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $pkId = trim($_POST['appeal_id'] ?? '');
-            $newScore = floatval($_POST['new_score'] ?? 0.0);
-            $note = trim($_POST['note'] ?? 'Cập nhật điểm đối thoại hội đồng');
-            $officerId = trim($_POST['officer_id'] ?? 'CB-05');
+            $newScore = $_POST['new_score'] ?? '';
+            $note = trim($_POST['note'] ?? '');
+            $officerId = trim($_POST['officer_id'] ?? '');
 
-            if (PhucKhao::updateResult($pkId, $newScore, $note, $officerId)) {
+            if (PhucKhao::updateResult($pkId, $newScore, $note, $officerId, $user['MaTaiKhoan'])) {
                 NhatKy::log('CapNhatPhucKhao', $user['MaTaiKhoan'], 'PhucKhao', $pkId, null, 'Diem moi: ' . $newScore, $note);
                 $this->setFlash('success', 'Đã cập nhật kết quả phúc khảo thành công!');
             } else {
-                $this->setFlash('danger', 'Lỗi cập nhật kết quả phúc khảo.');
+                $this->setFlash('danger', PhucKhao::getLastError());
             }
         }
         $this->redirect('phuckhao', 'index');

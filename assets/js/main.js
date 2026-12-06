@@ -77,6 +77,12 @@ function initRegexValidation() {
                 let formValid = true;
                 const formInputs = form.querySelectorAll('[data-validate]');
                 formInputs.forEach(function (fi) {
+                    if (!fi.required && fi.value.trim() === '') {
+                        fi.classList.remove('is-invalid', 'is-valid');
+                        const feedback = fi.parentNode.querySelector('.regex-feedback');
+                        if (feedback) feedback.textContent = '';
+                        return;
+                    }
                     const r = fi.getAttribute('data-validate');
                     const res = window.testRegex(r, fi.value);
                     if (!res.isValid) {

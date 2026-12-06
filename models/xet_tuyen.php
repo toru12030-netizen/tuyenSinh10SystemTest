@@ -26,7 +26,7 @@ class XetTuyen {
         }
         if (!empty($filter['KetQua'])) {
             $sql .= " AND kq.KetQua LIKE :KetQua";
-            $params['KetQua'] = '%' . $filter['KetQua'] . '%';
+            $params['KetQua'] = $filter['KetQua'] === 'TrungTuyen' ? 'TrungTuyen%' : $filter['KetQua'];
         }
         $sql .= " ORDER BY kq.DiemXetTuyen DESC, ts.HoTen ASC";
         $stmt = $db->prepare($sql);
@@ -57,28 +57,31 @@ class XetTuyen {
 
             // 1. Lấy danh sách điểm tổng hợp của tất cả thí sinh
             $sqlScores = "SELECT ts.MaThiSinh, hs.SoBaoDanh, hs.DiemUuTien,
-                          SUM(CASE WHEN b.MaMonThi = 'TOAN' THEN bt.DiemSo ELSE 0 END) AS DiemToan,
-                          SUM(CASE WHEN b.MaMonThi = 'VAN' THEN bt.DiemSo ELSE 0 END) AS DiemVan,
-                          SUM(CASE WHEN b.MaMonThi = 'ANH' THEN bt.DiemSo ELSE 0 END) AS DiemAnh
+                          MAX(CASE WHEN b.MaMonThi = 'TOAN' THEN bt.DiemSo END) AS DiemToan,
+                          MAX(CASE WHEN b.MaMonThi = 'VAN' THEN bt.DiemSo END) AS DiemVan,
+                          MAX(CASE WHEN b.MaMonThi = 'ANH' THEN bt.DiemSo END) AS DiemAnh
                           FROM ThiSinh ts
                           JOIN HoSoThiSinh hs ON ts.MaThiSinh = hs.MaThiSinh
-                          LEFT JOIN BaiThi bt ON hs.SoBaoDanh = bt.SoBaoDanh
+                          LEFT JOIN BaiThi bt ON hs.SoBaoDanh = bt.SoBaoDanh AND bt.TrangThaiNhapDiem = 'KhopDiem'
                           LEFT JOIN BiBaiThi b ON bt.MaBi = b.MaBi
+                          WHERE hs.DangKyDuThi = 1 AND hs.TrangThaiHoSo = 'DaDuyet'
                           GROUP BY ts.MaThiSinh, hs.SoBaoDanh, hs.DiemUuTien";
             $candidateScores = $db->query($sqlScores)->fetchAll();
 
             $scoresMap = [];
             foreach ($candidateScores as $cs) {
+                if ($cs['DiemToan'] === null || $cs['DiemVan'] === null || $cs['DiemAnh'] === null) continue;
                 $total = floatval($cs['DiemToan']) + floatval($cs['DiemVan']) + floatval($cs['DiemAnh']) + floatval($cs['DiemUuTien']);
                 $scoresMap[$cs['MaThiSinh']] = round($total, 2);
             }
 
             // 2. Lấy danh sách trường THPT và chỉ tiêu thường
-            $sqlSchools = "SELECT t.MaTruong, d.TenDonVi, c.SoLuong AS ChiTieu
+            $sqlSchools = "SELECT t.MaTruong, d.TenDonVi, COALESCE(SUM(c.SoLuong), 0) AS ChiTieu
                            FROM TruongTHPT t
                            JOIN DonVi d ON t.MaTruong = d.MaDonVi
                            LEFT JOIN ChiTieuTuyenSinh c ON t.MaTruong = c.MaTruong AND c.LoaiDien = 'Thuong'
-                           WHERE t.TrangThaiHoatDong = 'HoatDong'";
+                             AND c.TrangThai = 'HieuLuc' AND c.NamHoc = YEAR(CURDATE())
+                           WHERE t.TrangThaiHoatDong = 'HoatDong' GROUP BY t.MaTruong, d.TenDonVi";
             $schools = $db->query($sqlSchools)->fetchAll();
 
             // 3. Lấy toàn bộ nguyện vọng hợp lệ
@@ -88,129 +91,45 @@ class XetTuyen {
             $admittedCandidates = []; // [MaThiSinh => ['MaTruong' => ..., 'NV' => ..., 'Diem' => ...]]
             $schoolCutoffs = []; // [MaTruong => ['NV1' => ..., 'NV2' => ..., 'NV3' => ...]]
 
+            // Xét hết NV1 trên toàn bộ trường trước NV2/NV3 để thứ tự trường
+            // trong CSDL không làm thí sinh mất nguyện vọng ưu tiên hơn.
+            $targets = [];
+            $remaining = [];
             foreach ($schools as $school) {
-                $schoolId = $school['MaTruong'];
-                $quota = intval($school['ChiTieu'] ?: 700);
-
-                // Thí sinh chưa đỗ có NV vào trường này
-                $nv1List = [];
-                $nv2List = [];
-                $nv3List = [];
-
-                foreach ($wishes as $w) {
-                    $tsId = $w['MaThiSinh'];
-                    if (isset($admittedCandidates[$tsId])) continue; // Đã trúng tuyển trường khác
-                    if ($w['MaTruong'] !== $schoolId) continue;
-
-                    $cData = [
-                        'MaThiSinh' => $tsId,
-                        'MaNguyenVong' => $w['MaNguyenVong'],
-                        'ThuTu' => intval($w['ThuTuNguyenVong']),
-                        'Diem' => $scoresMap[$tsId] ?? 0.0
-                    ];
-
-                    if ($cData['ThuTu'] === 1) $nv1List[] = $cData;
-                    elseif ($cData['ThuTu'] === 2) $nv2List[] = $cData;
-                    elseif ($cData['ThuTu'] === 3) $nv3List[] = $cData;
-                }
-
-                // Sắp xếp điểm giảm dần
-                usort($nv1List, fn($a, $b) => $b['Diem'] <=> $a['Diem']);
-                usort($nv2List, fn($a, $b) => $b['Diem'] <=> $a['Diem']);
-                usort($nv3List, fn($a, $b) => $b['Diem'] <=> $a['Diem']);
-
-                $n1 = count($nv1List);
-                $cutNV1 = 0; $cutNV2 = 0; $cutNV3 = 0;
-
-                // TH1: N1 >= 50% chỉ tiêu
-                if ($n1 >= 0.5 * $quota) {
-                    $takeNV1 = min($n1, intval(ceil(0.5 * $quota)));
-                    $adm1 = array_slice($nv1List, 0, $takeNV1);
-                    foreach ($adm1 as $item) {
-                        $admittedCandidates[$item['MaThiSinh']] = [
-                            'MaTruong' => $schoolId,
-                            'MaNguyenVong' => $item['MaNguyenVong'],
-                            'NV' => 1,
-                            'Diem' => $item['Diem']
-                        ];
-                        $cutNV1 = $item['Diem'];
-                    }
-
-                    // NV2: 30%
-                    $takeNV2 = min(count($nv2List), intval(ceil(0.3 * $quota)));
-                    $adm2 = array_slice($nv2List, 0, $takeNV2);
-                    foreach ($adm2 as $item) {
-                        $admittedCandidates[$item['MaThiSinh']] = [
-                            'MaTruong' => $schoolId,
-                            'MaNguyenVong' => $item['MaNguyenVong'],
-                            'NV' => 2,
-                            'Diem' => $item['Diem']
-                        ];
-                        $cutNV2 = $item['Diem'];
-                    }
-
-                    // NV3: 20%
-                    $takeNV3 = min(count($nv3List), intval(ceil(0.2 * $quota)));
-                    $adm3 = array_slice($nv3List, 0, $takeNV3);
-                    foreach ($adm3 as $item) {
-                        $admittedCandidates[$item['MaThiSinh']] = [
-                            'MaTruong' => $schoolId,
-                            'MaNguyenVong' => $item['MaNguyenVong'],
-                            'NV' => 3,
-                            'Diem' => $item['Diem']
-                        ];
-                        $cutNV3 = $item['Diem'];
-                    }
-                } else {
-                    // TH2: N1 < 50% chỉ tiêu => Lấy hết N1
-                    foreach ($nv1List as $item) {
-                        $admittedCandidates[$item['MaThiSinh']] = [
-                            'MaTruong' => $schoolId,
-                            'MaNguyenVong' => $item['MaNguyenVong'],
-                            'NV' => 1,
-                            'Diem' => $item['Diem']
-                        ];
-                        $cutNV1 = $item['Diem'];
-                    }
-
-                    // Bù delta NV1 vào NV2 (60%) và NV3 (40%)
-                    $delta = intval(ceil(0.5 * $quota)) - $n1;
-                    $targetNV2 = intval(ceil(0.3 * $quota + $delta * 0.6));
-                    $adm2 = array_slice($nv2List, 0, $targetNV2);
-                    foreach ($adm2 as $item) {
-                        $admittedCandidates[$item['MaThiSinh']] = [
-                            'MaTruong' => $schoolId,
-                            'MaNguyenVong' => $item['MaNguyenVong'],
-                            'NV' => 2,
-                            'Diem' => $item['Diem']
-                        ];
-                        $cutNV2 = $item['Diem'];
-                    }
-
-                    $targetNV3 = intval(ceil(0.2 * $quota + $delta * 0.4));
-                    $adm3 = array_slice($nv3List, 0, $targetNV3);
-                    foreach ($adm3 as $item) {
-                        $admittedCandidates[$item['MaThiSinh']] = [
-                            'MaTruong' => $schoolId,
-                            'MaNguyenVong' => $item['MaNguyenVong'],
-                            'NV' => 3,
-                            'Diem' => $item['Diem']
-                        ];
-                        $cutNV3 = $item['Diem'];
+                $id = $school['MaTruong'];
+                $quota = max(0, (int) $school['ChiTieu']);
+                $n1 = count(array_filter($wishes, fn($w) => $w['MaTruong'] === $id
+                    && (int)$w['ThuTuNguyenVong'] === 1 && isset($scoresMap[$w['MaThiSinh']])));
+                $first = min($n1, (int)ceil($quota * 0.5));
+                $delta = (int)ceil($quota * 0.5) - $first;
+                $second = min($quota - $first, (int)ceil($quota * 0.3 + $delta * 0.6));
+                $targets[$id] = [1 => $first, 2 => $second, 3 => $quota - $first - $second];
+                $remaining[$id] = $quota;
+                $schoolCutoffs[$id] = [];
+            }
+            for ($rank = 1; $rank <= 3; $rank++) {
+                foreach ($schools as $school) {
+                    $id = $school['MaTruong'];
+                    $list = array_values(array_filter($wishes, fn($w) => $w['MaTruong'] === $id
+                        && (int)$w['ThuTuNguyenVong'] === $rank
+                        && isset($scoresMap[$w['MaThiSinh']]) && !isset($admittedCandidates[$w['MaThiSinh']])));
+                    usort($list, fn($a, $b) => ($scoresMap[$b['MaThiSinh']] <=> $scoresMap[$a['MaThiSinh']])
+                        ?: strcmp($a['MaThiSinh'], $b['MaThiSinh']));
+                    $take = min($remaining[$id], $rank === 3 ? $remaining[$id] : $targets[$id][$rank]);
+                    foreach (array_slice($list, 0, $take) as $wish) {
+                        $tsId = $wish['MaThiSinh'];
+                        $admittedCandidates[$tsId] = ['MaTruong' => $id,
+                            'MaNguyenVong' => $wish['MaNguyenVong'], 'NV' => $rank, 'Diem' => $scoresMap[$tsId]];
+                        $schoolCutoffs[$id][$rank] = $scoresMap[$tsId];
+                        $remaining[$id]--;
                     }
                 }
-
-                $schoolCutoffs[$schoolId] = [
-                    1 => $cutNV1 ?: 20.0,
-                    2 => $cutNV2 ?: 21.0,
-                    3 => $cutNV3 ?: 22.0
-                ];
             }
 
             // 4. Lưu lại Kết quả xét tuyển vào KetQuaXetTuyen
             $db->exec("DELETE FROM KetQuaXetTuyen");
             $stmtKQ = $db->prepare("INSERT INTO KetQuaXetTuyen (MaKetQuaXetTuyen, MaThiSinh, MaTruong, MaNguyenVong, DiemXetTuyen, KetQua, TrangThaiDuyet, TrangThaiCongBo, NgayCongBo, DotXetTuyen)
-                                    VALUES (:MaKQ, :MaTS, :MaTruong, :MaNV, :Diem, :KetQua, 'DaDuyet', 'DaCongBo', NOW(), 'ChinhThuc')");
+                                    VALUES (:MaKQ, :MaTS, :MaTruong, :MaNV, :Diem, :KetQua, 'DaDuyet', 'ChuaCongBo', NULL, 'ChinhThuc')");
 
             $idx = 1;
             // Lưu thí sinh trúng tuyển
@@ -229,9 +148,9 @@ class XetTuyen {
             // Lưu thí sinh không trúng tuyển
             foreach ($candidateScores as $cs) {
                 $tsId = $cs['MaThiSinh'];
-                if (!isset($admittedCandidates[$tsId])) {
+                if (!isset($admittedCandidates[$tsId]) && isset($scoresMap[$tsId])) {
                     // Lấy NV1 của em đó làm trường tham chiếu
-                    $refSchool = 'THPT-01';
+                    $refSchool = null;
                     $refNV = null;
                     foreach ($wishes as $w) {
                         if ($w['MaThiSinh'] === $tsId && intval($w['ThuTuNguyenVong']) === 1) {
@@ -240,6 +159,7 @@ class XetTuyen {
                             break;
                         }
                     }
+                    if ($refSchool === null) continue;
                     $stmtKQ->execute([
                         'MaKQ' => 'KQ-' . str_pad($idx++, 3, '0', STR_PAD_LEFT),
                         'MaTS' => $tsId,
@@ -275,6 +195,33 @@ class XetTuyen {
         }
     }
 
+    public static function admitSupplementary($candidateId, $schoolId) {
+        $db = DB::getInstance();
+        if (!$db) return false;
+        try {
+            $db->beginTransaction();
+            $school = $db->prepare("SELECT MaTruong FROM TruongTHPT WHERE MaTruong = ? AND TrangThaiHoatDong = 'HoatDong' FOR UPDATE");
+            $school->execute([$schoolId]);
+            if (!$school->fetch()) { $db->rollBack(); return false; }
+            $quota = $db->prepare("SELECT COALESCE(SUM(SoLuong), 0) FROM ChiTieuTuyenSinh
+                WHERE MaTruong = ? AND NamHoc = YEAR(CURDATE()) AND LoaiDien = 'Thuong' AND TrangThai = 'HieuLuc'");
+            $quota->execute([$schoolId]);
+            $used = $db->prepare("SELECT COUNT(*) FROM KetQuaXetTuyen WHERE MaTruong = ? AND KetQua LIKE 'TrungTuyen%'");
+            $used->execute([$schoolId]);
+            if ((int)$used->fetchColumn() >= (int)$quota->fetchColumn()) { $db->rollBack(); return false; }
+            $stmt = $db->prepare("UPDATE KetQuaXetTuyen SET MaTruong = :school, MaNguyenVong = NULL,
+                KetQua = 'TrungTuyenBoSung', DotXetTuyen = 'BoSung', TrangThaiCongBo = 'ChuaCongBo', NgayCongBo = NULL
+                WHERE MaThiSinh = :id AND KetQua = 'KhongTrungTuyen'");
+            $stmt->execute(['school' => $schoolId, 'id' => $candidateId]);
+            $ok = $stmt->rowCount() > 0;
+            $db->commit();
+            return $ok;
+        } catch (Exception $e) {
+            if ($db->inTransaction()) $db->rollBack();
+            return false;
+        }
+    }
+
     public static function publishResults() {
         $db = DB::getInstance();
         if (!$db) return false;
@@ -284,9 +231,14 @@ class XetTuyen {
     public static function confirmEnrollment($maThiSinh, $maKQ, $status = 'DaNhapHoc') {
         $db = DB::getInstance();
         if (!$db) return false;
+        if (!in_array($status, ['DaNhapHoc', 'KhongNhapHoc'], true)) return false;
+        $check = $db->prepare("SELECT 1 FROM KetQuaXetTuyen WHERE MaKetQuaXetTuyen = :id
+            AND MaThiSinh = :candidate AND KetQua LIKE 'TrungTuyen%' AND TrangThaiCongBo = 'DaCongBo'");
+        $check->execute(['id' => $maKQ, 'candidate' => $maThiSinh]);
+        if (!$check->fetchColumn()) return false;
         $sql = "INSERT INTO XacNhanNhapHoc (MaXacNhan, MaThiSinh, MaKetQuaXetTuyen, TrangThaiXacNhan, ThoiGianXacNhan)
                 VALUES (:MaXacNhan, :MaThiSinh, :MaKQ, :TrangThai, NOW())
-                ON DUPLICATE KEY UPDATE TrangThaiXacNhan = :TrangThai, ThoiGianXacNhan = NOW()";
+                ON DUPLICATE KEY UPDATE TrangThaiXacNhan = VALUES(TrangThaiXacNhan), MaKetQuaXetTuyen = VALUES(MaKetQuaXetTuyen), ThoiGianXacNhan = NOW()";
         $stmt = $db->prepare($sql);
         return $stmt->execute([
             'MaXacNhan' => 'NNH-' . $maThiSinh,

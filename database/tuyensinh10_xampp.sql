@@ -424,18 +424,18 @@ INSERT INTO `MonThi` (`MaMonThi`, `TenMonThi`, `HeSo`, `TrangThaiKhoaDiem`, `Tra
 ('VAN', 'Ngữ Văn', 1.0, 'DangMo', 'DaCongBo', 100.0),
 ('ANH', 'Ngoại Ngữ (Tiếng Anh)', 1.0, 'DangMo', 'DaCongBo', 100.0);
 
--- 5. Tài khoản người dùng (8 vai trò chuẩn, mật khẩu '123' bcrypt: $2y$10$w8T9H6V2T5p/7Pq8Qz9jOeh5E6MvYq3wZt0mK5l8y4G1b3a2s5d6e)
+-- 5. Tài khoản người dùng (8 vai trò chuẩn, mật khẩu '123' bcrypt: $2y$10$I7DpTt3aYZ0x.fJ3Bf68hOFgTGDXwkqJz.Vy1h3rXsbjZ6GK5Gp7O)
 INSERT INTO `TaiKhoan` (`MaTaiKhoan`, `TenDangNhap`, `MatKhauBam`, `VaiTro`, `QuyenTruyCap`, `Email`, `Sdt`, `TrangThai`) VALUES
-('TK-ADMIN', 'admin_system', '$2y$10$w8T9H6V2T5p/7Pq8Qz9jOeh5E6MvYq3wZt0mK5l8y4G1b3a2s5d6e', 'Admin', 'ALL', 'admin@sgddt.hcm.edu.vn', '0901234567', 'KichHoat'),
-('TK-SOGDDT', 'canbo_sogddt', '$2y$10$w8T9H6V2T5p/7Pq8Qz9jOeh5E6MvYq3wZt0mK5l8y4G1b3a2s5d6e', 'SoGDDT', 'MANAGEMENT', 'phongkhaothi@sgddt.hcm.edu.vn', '0902345678', 'KichHoat'),
-('TK-THCS01', 'thcs_votruongtoan', '$2y$10$w8T9H6V2T5p/7Pq8Qz9jOeh5E6MvYq3wZt0mK5l8y4G1b3a2s5d6e', 'THCS', 'THCS_DATA', 'thcs.votruongtoan@hcm.edu.vn', '0903456789', 'KichHoat'),
-('TK-THPT01', 'thpt_lehongphong', '$2y$10$w8T9H6V2T5p/7Pq8Qz9jOeh5E6MvYq3wZt0mK5l8y4G1b3a2s5d6e', 'THPT', 'THPT_DATA', 'thpt.lehongphong@hcm.edu.vn', '0904567890', 'KichHoat'),
-('TK-COITHI', 'thuky_coithi', '$2y$10$w8T9H6V2T5p/7Pq8Qz9jOeh5E6MvYq3wZt0mK5l8y4G1b3a2s5d6e', 'ThuKyCoiThi', 'EXAM_PROCTOR', 'coithi.hcm@sgddt.edu.vn', '0905123456', 'KichHoat'),
-('TK-CHAMTHI', 'thuky_chamthi', '$2y$10$w8T9H6V2T5p/7Pq8Qz9jOeh5E6MvYq3wZt0mK5l8y4G1b3a2s5d6e', 'ThuKyChamThi', 'GRADING_ENTRY', 'chamthi.hcm@sgddt.edu.vn', '0905678901', 'KichHoat'),
-('TK-PHUCKHAO', 'thuky_phuckhao', '$2y$10$w8T9H6V2T5p/7Pq8Qz9jOeh5E6MvYq3wZt0mK5l8y4G1b3a2s5d6e', 'ThuKyPhucKhao', 'APPEAL_MANAGEMENT', 'phuckhao.hcm@sgddt.edu.vn', '0905987654', 'KichHoat'),
-('TK-STUDENT01', '100101', '$2y$10$w8T9H6V2T5p/7Pq8Qz9jOeh5E6MvYq3wZt0mK5l8y4G1b3a2s5d6e', 'ThiSinh', 'STUDENT_PORTAL', 'minh.nguyen@gmail.com', '0906789012', 'KichHoat'),
-('TK-STUDENT02', '100102', '$2y$10$w8T9H6V2T5p/7Pq8Qz9jOeh5E6MvYq3wZt0mK5l8y4G1b3a2s5d6e', 'ThiSinh', 'STUDENT_PORTAL', 'tuyet.tran@gmail.com', '0907890123', 'KichHoat'),
-('TK-STUDENT03', '100103', '$2y$10$w8T9H6V2T5p/7Pq8Qz9jOeh5E6MvYq3wZt0mK5l8y4G1b3a2s5d6e', 'ThiSinh', 'STUDENT_PORTAL', 'bao.le@gmail.com', '0908901234', 'KichHoat');
+('TK-ADMIN', 'admin_system', '$2y$10$I7DpTt3aYZ0x.fJ3Bf68hOFgTGDXwkqJz.Vy1h3rXsbjZ6GK5Gp7O', 'Admin', 'ALL', 'admin@sgddt.hcm.edu.vn', '0901234567', 'KichHoat'),
+('TK-SOGDDT', 'canbo_sogddt', '$2y$10$I7DpTt3aYZ0x.fJ3Bf68hOFgTGDXwkqJz.Vy1h3rXsbjZ6GK5Gp7O', 'SoGDDT', 'MANAGEMENT', 'phongkhaothi@sgddt.hcm.edu.vn', '0902345678', 'KichHoat'),
+('TK-THCS01', 'thcs_votruongtoan', '$2y$10$I7DpTt3aYZ0x.fJ3Bf68hOFgTGDXwkqJz.Vy1h3rXsbjZ6GK5Gp7O', 'THCS', 'THCS_DATA', 'thcs.votruongtoan@hcm.edu.vn', '0903456789', 'KichHoat'),
+('TK-THPT01', 'thpt_lehongphong', '$2y$10$I7DpTt3aYZ0x.fJ3Bf68hOFgTGDXwkqJz.Vy1h3rXsbjZ6GK5Gp7O', 'THPT', 'THPT_DATA', 'thpt.lehongphong@hcm.edu.vn', '0904567890', 'KichHoat'),
+('TK-COITHI', 'thuky_coithi', '$2y$10$I7DpTt3aYZ0x.fJ3Bf68hOFgTGDXwkqJz.Vy1h3rXsbjZ6GK5Gp7O', 'ThuKyCoiThi', 'EXAM_PROCTOR', 'coithi.hcm@sgddt.edu.vn', '0905123456', 'KichHoat'),
+('TK-CHAMTHI', 'thuky_chamthi', '$2y$10$I7DpTt3aYZ0x.fJ3Bf68hOFgTGDXwkqJz.Vy1h3rXsbjZ6GK5Gp7O', 'ThuKyChamThi', 'GRADING_ENTRY', 'chamthi.hcm@sgddt.edu.vn', '0905678901', 'KichHoat'),
+('TK-PHUCKHAO', 'thuky_phuckhao', '$2y$10$I7DpTt3aYZ0x.fJ3Bf68hOFgTGDXwkqJz.Vy1h3rXsbjZ6GK5Gp7O', 'ThuKyPhucKhao', 'APPEAL_MANAGEMENT', 'phuckhao.hcm@sgddt.edu.vn', '0905987654', 'KichHoat'),
+('TK-STUDENT01', '100101', '$2y$10$I7DpTt3aYZ0x.fJ3Bf68hOFgTGDXwkqJz.Vy1h3rXsbjZ6GK5Gp7O', 'ThiSinh', 'STUDENT_PORTAL', 'minh.nguyen@gmail.com', '0906789012', 'KichHoat'),
+('TK-STUDENT02', '100102', '$2y$10$I7DpTt3aYZ0x.fJ3Bf68hOFgTGDXwkqJz.Vy1h3rXsbjZ6GK5Gp7O', 'ThiSinh', 'STUDENT_PORTAL', 'tuyet.tran@gmail.com', '0907890123', 'KichHoat'),
+('TK-STUDENT03', '100103', '$2y$10$I7DpTt3aYZ0x.fJ3Bf68hOFgTGDXwkqJz.Vy1h3rXsbjZ6GK5Gp7O', 'ThiSinh', 'STUDENT_PORTAL', 'bao.le@gmail.com', '0908901234', 'KichHoat');
 
 -- 6. Điểm thi & Cán bộ
 INSERT INTO `DiemThi` (`MaDiemThi`, `TenDiemThi`, `DiaDiem`, `SoPhongThi`, `TrangThai`) VALUES

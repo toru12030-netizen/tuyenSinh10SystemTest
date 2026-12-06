@@ -18,11 +18,6 @@ class ThiSinhController extends BaseController {
     private function getStudent() {
         $user = $this->requireAuth(['ThiSinh', 'Admin']);
         $student = ThiSinh::findByUserId($user['MaTaiKhoan']);
-        if (!$student) {
-            // Mặc định lấy thí sinh đầu tiên để xem demo nếu tài khoản không match
-            $all = ThiSinh::all();
-            return $all[0] ?? null;
-        }
         return $student;
     }
 
@@ -39,6 +34,10 @@ class ThiSinhController extends BaseController {
             'scores' => $scores,
             'admission' => $admission
         ]);
+    }
+
+    public function profile() {
+        $this->index();
     }
 
     public function preferences() {
@@ -98,10 +97,10 @@ class ThiSinhController extends BaseController {
     public function confirmEnrollment() {
         $student = $this->getStudent();
         $admission = $student ? XetTuyen::getResultByCandidateId($student['MaThiSinh']) : null;
-        if ($student && $admission) {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && $student && $admission) {
             $status = $_POST['status'] ?? 'DaNhapHoc';
-            XetTuyen::confirmEnrollment($student['MaThiSinh'], $admission['MaKetQuaXetTuyen'], $status);
-            $this->setFlash('success', 'Xác nhận nhập học thành công!');
+            $ok = XetTuyen::confirmEnrollment($student['MaThiSinh'], $admission['MaKetQuaXetTuyen'], $status);
+            $this->setFlash($ok ? 'success' : 'danger', $ok ? 'Xác nhận nhập học thành công!' : 'Kết quả không đủ điều kiện xác nhận nhập học.');
         }
         $this->redirect('thisinh', 'admission');
     }

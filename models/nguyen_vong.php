@@ -23,14 +23,23 @@ class NguyenVong {
 
         // Kiểm tra trường trùng lặp giữa các nguyện vọng
         $schoolIds = [];
+        $expectedOrder = 1;
         foreach ($wishes as $w) {
             if (empty($w['schoolId'])) continue;
+            if ((int)($w['order'] ?? 0) !== $expectedOrder || $expectedOrder > 3) {
+                return ['success' => false, 'message' => 'Nguyện vọng phải liên tiếp từ NV1 đến NV3.'];
+            }
+            $expectedOrder++;
             if (in_array($w['schoolId'], $schoolIds)) {
                 return ['success' => false, 'message' => 'Các nguyện vọng không được đăng ký cùng một trường THPT!'];
             }
             $schoolIds[] = $w['schoolId'];
         }
 
+        if (!$schoolIds) return ['success' => false, 'message' => 'Vui lòng chọn nguyện vọng 1.'];
+        $check = $db->prepare("SELECT COUNT(*) FROM KetQuaXetTuyen WHERE MaThiSinh = :id AND TrangThaiCongBo = 'DaCongBo'");
+        $check->execute(['id' => $maThiSinh]);
+        if ($check->fetchColumn()) return ['success' => false, 'message' => 'Không thể thay đổi nguyện vọng sau khi công bố kết quả.'];
         try {
             $db->beginTransaction();
             $stmtDel = $db->prepare("DELETE FROM NguyenVong WHERE MaThiSinh = :id");

@@ -64,7 +64,12 @@ class DonVi {
     public static function delete($id) {
         $db = DB::getInstance();
         if (!$db) return false;
-        $stmt = $db->prepare("DELETE FROM DonVi WHERE MaDonVi = :id");
-        return $stmt->execute(['id' => $id]);
+        try {
+            $stmt = $db->prepare("DELETE FROM DonVi WHERE MaDonVi = :id");
+            return $stmt->execute(['id' => $id]);
+        } catch (PDOException $e) {
+            if ($e->getCode() === '23000') return false;
+            throw $e;
+        }
     }
 }

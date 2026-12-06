@@ -42,9 +42,13 @@
                         </td>
                         <td><?= htmlspecialchars($pk['TenCanBoXuLy'] ?? '—') ?></td>
                         <td>
+                            <?php if (in_array($pk['TrangThai'], ['ChoXuLy', 'DangCham'], true)): ?>
                             <button class="btn btn-primary btn-sm" onclick="openAppealModal('<?= $pk['MaPhucKhao'] ?>', '<?= $pk['HoTen'] ?>', '<?= $pk['TenMonThi'] ?>', '<?= $pk['DiemTruocPhucKhao'] ?>')">
                                 ✍️ Ghi Nhận Điểm
                             </button>
+                            <?php else: ?>
+                            <span style="color: #64748b; font-size: 13px;">Chỉ xem</span>
+                            <?php endif; ?>
                         </td>
                     </tr>
                     <?php endforeach; ?>

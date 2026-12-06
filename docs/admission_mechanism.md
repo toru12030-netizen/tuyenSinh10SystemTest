@@ -35,3 +35,12 @@ Hệ thống tích hợp thuật toán xét tuyển tự động dựa trên t�
 - Nếu $N_3$ vẫn không đủ ($N_1 + N_2 + N_3 < C$):
   - Ghi nhận tổng chỉ tiêu còn trống: $\text{Chỉ tiêu trống} = C - (N_1 + N_2 + N_3)$.
   - Kích hoạt **Phương án Xét tuyển bổ sung** (mở rộng tuyển sinh hoặc hạ điểm chuẩn theo quy chế Sở GD&ĐT).
+
+## Quy ước thực thi
+
+- Xét lần lượt NV1 cho toàn bộ trường, sau đó NV2 và NV3; thí sinh chỉ trúng tuyển một nguyện vọng.
+- Dùng chỉ tiêu diện thường còn hiệu lực của năm hiện tại. Không có chỉ tiêu hoặc chỉ tiêu bằng 0 thì không tuyển tự động.
+- Với chỉ tiêu lẻ, làm tròn lên phần NV1 và NV2, đồng thời giới hạn theo số chỗ còn lại; NV3 nhận phần còn lại, bao gồm phần NV2 không dùng hết. Tổng số tuyển không vượt chỉ tiêu.
+- Chỉ xét hồ sơ đã duyệt, có đăng ký dự thi và đủ điểm đã khớp của Toán, Văn, Anh. Khi bằng điểm, dùng mã thí sinh tăng dần để kết quả ổn định.
+- Điểm chuẩn là điểm thấp nhất thực tế của từng nhóm được tuyển; không tạo điểm chuẩn giả cho nhóm không có thí sinh trúng tuyển.
+- Kết quả xét tuyển chính thức và bổ sung phải được công bố bằng thao tác riêng trước khi thí sinh xác nhận nhập học.

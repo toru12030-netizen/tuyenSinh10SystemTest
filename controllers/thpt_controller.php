@@ -59,11 +59,11 @@ class ThptController extends BaseController {
         $candidateId = $_POST['candidate_id'] ?? '';
         $schoolId = $_POST['school_id'] ?? 'THPT-01';
 
-        if ($candidateId && $schoolId) {
-            $db = DB::getInstance();
-            $stmt = $db->prepare("UPDATE KetQuaXetTuyen SET MaTruong = :school, KetQua = 'TrungTuyenBoSung', DotXetTuyen = 'BoSung' WHERE MaThiSinh = :id");
-            $stmt->execute(['school' => $schoolId, 'id' => $candidateId]);
-            $this->setFlash('success', 'Đã xét tuyển bổ sung thành công cho thí sinh vào trường!');
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && $candidateId && $schoolId) {
+            $ok = XetTuyen::admitSupplementary($candidateId, $schoolId);
+            $this->setFlash($ok ? 'success' : 'danger', $ok
+                ? 'Đã xét tuyển bổ sung thành công cho thí sinh vào trường!'
+                : 'Không thể xét bổ sung: trường đã đủ chỉ tiêu hoặc thí sinh không đủ điều kiện.');
         }
         $this->redirect('thpt', 'supplementary');
     }
